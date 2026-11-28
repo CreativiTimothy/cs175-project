@@ -1,0 +1,3446 @@
+
+==================================================
+FILE: configs/daily_fnn.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/daily_fnn
+
+data:
+  path: data/raw/daily_bars.csv
+  processed_rows_path: data/processed/model_rows.csv
+  timeframe: daily
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: fnn
+  task: classification
+  hidden_sizes: [128, 64, 32]
+  dropout: 0.50
+
+training:
+  batch_size: 256
+  epochs: 80
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: configs/daily_fnn_summary.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/rich_summary_fnn_seed42
+
+data:
+  path: data/raw/daily_bars.csv
+  processed_rows_path: data/processed/model_rows_summary.csv
+  timeframe: daily
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: fnn
+  task: classification
+  input_mode: latest_summary
+  hidden_sizes: [64, 32]
+  dropout: 0.30
+
+training:
+  batch_size: 128
+  epochs: 150
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 20
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: configs/daily_lstm.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/daily_lstm
+
+data:
+  path: data/raw/daily_bars.csv
+  processed_rows_path: data/processed/model_rows_lstm.csv
+  timeframe: daily
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: lstm
+  task: classification
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.20
+
+training:
+  batch_size: 256
+  epochs: 80
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: configs/daily_lstm_sequence.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/rich_lstm_seed42
+
+data:
+  path: data/raw/daily_bars.csv
+  processed_rows_path: data/processed/model_rows_lstm_sequence.csv
+  timeframe: daily
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: lstm
+  task: classification
+  projection_size: 24
+  hidden_size: 32
+  num_layers: 1
+  dropout: 0.30
+
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: configs/daily_regression.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/daily_regression
+
+data:
+  path: data/raw/daily_bars.csv
+  processed_rows_path: data/processed/model_rows_regression.csv
+  timeframe: daily
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: fnn
+  task: regression
+  hidden_sizes: [128, 64, 32]
+  dropout: 0.50
+
+training:
+  batch_size: 256
+  epochs: 80
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+  decision_threshold: 0.0
+
+
+==================================================
+FILE: configs/intraday_30min_fnn.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/intraday_30min_fnn
+
+data:
+  path: data/raw/30min_bars.csv
+  processed_rows_path: data/processed/30min_model_rows.csv
+  timeframe: 30min
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: fnn
+  task: classification
+  hidden_sizes: [128, 64, 32]
+  dropout: 0.50
+
+training:
+  batch_size: 256
+  epochs: 80
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: configs/multitimeframe_daily.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_daily_seed42
+
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  final_holdout_start: "2026-01-02"
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: "2005-01-01"
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: "2016-01-01"
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: "2024-01-01"
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: "2024-01-01"
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: "2024-01-01"
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: "2025-01-01"
+      path: data/raw/30min.csv
+    15min:
+      alpaca_timeframe: 15Min
+      duration: 15min
+      download_start: "2025-01-01"
+      path: data/raw/15min.csv
+    5min:
+      alpaca_timeframe: 5Min
+      duration: 5min
+      download_start: "2026-01-01"
+      path: data/raw/5min.csv
+    1min:
+      alpaca_timeframe: 1Min
+      duration: 1min
+      download_start: "2026-07-01"
+      path: data/raw/1min.csv
+model:
+  projection_size: 16
+  lstm_hidden_size: 32
+  context_hidden_size: 128
+  dropout: 0.30
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_daily_100.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_daily_100
+
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  final_holdout_start: "2026-01-02"
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: "2005-01-01"
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: "2016-01-01"
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: "2024-01-01"
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: "2024-01-01"
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: "2024-01-01"
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: "2024-01-01"
+      path: data/raw/30min.csv
+model:
+  projection_size: 16
+  lstm_hidden_size: 32
+  context_hidden_size: 128
+  dropout: 0.30
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_fnn.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_fnn_seed42
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  final_holdout_start: '2026-01-02'
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: '2005-01-01'
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: '2016-01-01'
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: '2024-01-01'
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: '2024-01-01'
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: '2024-01-01'
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: '2024-01-01'
+      path: data/raw/30min.csv
+model:
+  type: fnn
+  projection_size: 16
+  hidden_size: 32
+  context_hidden: 128
+  fusion_hidden: 32
+  dropout: 0.3
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_gru.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_gru_seed42
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  final_holdout_start: '2026-01-02'
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: '2005-01-01'
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: '2016-01-01'
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: '2024-01-01'
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: '2024-01-01'
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: '2024-01-01'
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: '2024-01-01'
+      path: data/raw/30min.csv
+model:
+  type: gru
+  projection_size: 16
+  hidden_size: 32
+  context_hidden: 128
+  fusion_hidden: 32
+  dropout: 0.3
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_logistic.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_logistic
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  final_holdout_start: '2026-01-02'
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: '2005-01-01'
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: '2016-01-01'
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: '2024-01-01'
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: '2024-01-01'
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: '2024-01-01'
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: '2024-01-01'
+      path: data/raw/30min.csv
+model:
+  type: logistic
+  c_values:
+  - 0.0001
+  - 0.001
+  - 0.01
+  - 0.1
+  - 1.0
+training: {}
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_lstm.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_lstm_seed42
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  final_holdout_start: '2026-01-02'
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: '2005-01-01'
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: '2016-01-01'
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: '2024-01-01'
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: '2024-01-01'
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: '2024-01-01'
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: '2024-01-01'
+      path: data/raw/30min.csv
+model:
+  type: lstm
+  projection_size: 16
+  hidden_size: 32
+  context_hidden: 128
+  fusion_hidden: 32
+  dropout: 0.3
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/multitimeframe_rnn.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_rnn_seed42
+data:
+  target_timeframe: 1day
+  target_window: 100
+  include_volume: true
+  train_fraction: 0.7
+  validation_fraction: 0.15
+  final_holdout_start: '2026-01-02'
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: '2005-01-01'
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: '2016-01-01'
+      path: data/raw/1day.csv
+    4hour:
+      alpaca_timeframe: 4Hour
+      duration: 4hour
+      download_start: '2024-01-01'
+      path: data/raw/4hour.csv
+    2hour:
+      alpaca_timeframe: 2Hour
+      duration: 2hour
+      download_start: '2024-01-01'
+      path: data/raw/2hour.csv
+    1hour:
+      alpaca_timeframe: 1Hour
+      duration: 1hour
+      download_start: '2024-01-01'
+      path: data/raw/1hour.csv
+    30min:
+      alpaca_timeframe: 30Min
+      duration: 30min
+      download_start: '2024-01-01'
+      path: data/raw/30min.csv
+model:
+  type: rnn
+  projection_size: 16
+  hidden_size: 32
+  context_hidden: 128
+  fusion_hidden: 32
+  dropout: 0.3
+training:
+  batch_size: 128
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
+
+
+==================================================
+FILE: configs/symbols_100.txt
+==================================================
+SPY
+QQQ
+IWM
+DIA
+VTI
+RSP
+MDY
+IJR
+XLK
+XLF
+XLV
+XLE
+XLI
+XLY
+XLP
+XLU
+XLB
+XLRE
+SMH
+ARKK
+AAPL
+MSFT
+NVDA
+AVGO
+AMD
+INTC
+QCOM
+MU
+TXN
+AMAT
+LRCX
+KLAC
+ADI
+CRM
+ORCL
+ADBE
+NOW
+PANW
+CRWD
+GOOGL
+META
+NFLX
+TMUS
+CSCO
+AMZN
+TSLA
+WMT
+COST
+HD
+LOW
+TGT
+NKE
+MCD
+SBUX
+BKNG
+ABNB
+UBER
+DASH
+CMG
+JPM
+BAC
+WFC
+C
+GS
+MS
+BLK
+SCHW
+AXP
+V
+MA
+COF
+LLY
+UNH
+JNJ
+ABBV
+MRK
+PFE
+TMO
+DHR
+AMGN
+GILD
+ISRG
+VRTX
+CAT
+DE
+GE
+HON
+RTX
+LMT
+BA
+UPS
+UNP
+XOM
+CVX
+COP
+SLB
+LIN
+NEM
+NEE
+AMT
+
+
+==================================================
+FILE: configs/weekly_fnn.yaml
+==================================================
+project:
+  seed: 42
+  output_dir: outputs/weekly_fnn
+
+data:
+  path: data/raw/weekly_bars.csv
+  processed_rows_path: data/processed/weekly_model_rows.csv
+  timeframe: weekly
+  symbols: []
+  window_size: 100
+  feature_set: general_pattern_geometry
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+model:
+  type: fnn
+  task: classification
+  hidden_sizes: [128, 64, 32]
+  dropout: 0.50
+
+training:
+  batch_size: 128
+  epochs: 80
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 15
+  decision_threshold: 0.50
+
+
+==================================================
+FILE: dashboard/app.py
+==================================================
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(page_title="Stock Direction AI", layout="wide")
+st.title("Stock Direction AI")
+st.caption("Educational probability estimates and historical evaluation; not financial advice or live trading.")
+
+path = st.text_input("Predictions CSV", "outputs/daily_fnn/test_predictions.csv")
+if not Path(path).exists():
+    st.warning("Train a model first or enter the path to a saved test_predictions.csv file.")
+    st.stop()
+
+predictions = pd.read_csv(path, parse_dates=["target_date", "feature_end"])
+dates = sorted(predictions["target_date"].unique(), reverse=True)
+selected_date = st.selectbox("Prediction date", dates)
+day = predictions[predictions["target_date"] == selected_date].sort_values("probability_up", ascending=False)
+
+st.subheader("Ranked next-period probabilities")
+st.dataframe(
+    day[["symbol", "probability_up", "direction", "target_return"]],
+    use_container_width=True,
+    hide_index=True,
+)
+
+st.subheader("Probability distribution")
+st.bar_chart(day.set_index("symbol")["probability_up"])
+
+
+==================================================
+FILE: docs/FEATURES.md
+==================================================
+# General Pattern Feature Dictionary
+
+The system does not hardcode double tops, wedges, head-and-shoulders, or other named patterns. Every 100-bar sequence is represented by reusable geometric primitives:
+
+- previous-close log geometry;
+- candle body, range, wick fractions, and close location;
+- 2, 3, 5, 10, 20, 25, and 50-bar log returns;
+- distance from and position inside 5, 10, 20, 25, 50, and 100-bar ranges;
+- normalized trailing slopes of close, high, and low;
+- trend-line convergence, momentum change, and slope acceleration;
+- volatility, true range, and range compression/expansion;
+- volume changes, volume ratios, z-score, and return-volume correlation.
+
+All rolling calculations are trailing. No centered rolling window or future observation is used as an input.
+
+
+==================================================
+FILE: docs/FINAL_REPORT_GUIDE.md
+==================================================
+# Final Report Guide
+
+## 1. Project Summary
+
+Motivate next-day prediction difficulty, market noise, regime changes, and the always-up baseline.
+
+## 2. System Architecture and Algorithms
+
+Include an architecture figure showing data acquisition, preprocessing, window construction, chronological splitting, normalization, training, evaluation, ranking, and backtesting. Describe FNN, logistic regression, always-up, LSTM, and return regression. Include advantages and disadvantages.
+
+## 3. Evaluation
+
+This should be the largest section. Report exact date ranges, symbols, sample counts, split dates, hyperparameters, random seeds, metrics, calibration, confusion matrix, ROC curve, ablations, backtest assumptions, transaction costs, and SPY comparison. Distinguish historical backtest from short live paper trading.
+
+## 4. References and Resources
+
+Cite course slides, Alpaca documentation, PyTorch documentation, scikit-learn documentation, papers, code sources, and external images.
+
+
+==================================================
+FILE: docs/STATUS_REPORT_GUIDE.md
+==================================================
+# Project Status Report Guide
+
+## 1. Project Summary
+
+Describe the next-day stock/ETF direction task, output probability, and why always-up is a nontrivial baseline.
+
+## 2. Approach/Algorithm
+
+Document the pipeline:
+
+1. Alpaca historical OHLC acquisition.
+2. Scale-independent OHLC normalization relative to the previous close.
+3. 100-bar windows.
+4. Chronological 70/15/15 split.
+5. FNN with ReLU, batch normalization, dropout, and sigmoid probability obtained from the output logit.
+6. Binary cross-entropy training with AdamW and early stopping.
+7. Optional LSTM and return-regression experiments.
+
+Include the binary cross-entropy equation and a system diagram.
+
+## 3. Schedule, Progress, Remaining Goals, and Challenges
+
+Report completed data pipeline, baseline, FNN prototype, and tests. Remaining goals should include real-data experiments, hyperparameter selection, repeated seeds, LSTM comparison, backtesting, and presentation preparation.
+
+## 4. Evaluation Plan
+
+Quantitative: always-up, constant probability, logistic regression, FNN, and LSTM; accuracy, precision, recall, F1, ROC-AUC, Brier score, log loss; backtest total return, Sharpe ratio, volatility, maximum drawdown, and transaction costs.
+
+Qualitative: training/validation loss, calibration plot, high-confidence correct and incorrect examples, ranked probability dashboard, and behavior in rising, falling, and volatile periods.
+
+## 5. Resources Used
+
+List PyTorch, scikit-learn, pandas, NumPy, Alpaca Market Data API, Streamlit, course slides, and every external code source actually used.
+
+
+==================================================
+FILE: outputs/.gitkeep
+==================================================
+
+
+==================================================
+FILE: outputs/metrics_fnn.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24882936477661133,
+  "log_loss": 0.6908050179481506,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.4957857066290003
+}
+
+==================================================
+FILE: outputs/metrics_gru.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24879708886146545,
+  "log_loss": 0.6907404661178589,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.49301224736314864
+}
+
+==================================================
+FILE: outputs/metrics_lstm.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24879737198352814,
+  "log_loss": 0.6907410621643066,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.4902663022643281
+}
+
+==================================================
+FILE: outputs/multitimeframe_daily_100/metrics.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24879750609397888,
+  "log_loss": 0.6907413601875305,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.48379605539100834
+}
+
+==================================================
+FILE: outputs/multitimeframe_fnn_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24882936477661133,
+  "log_loss": 0.6908050179481506,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.4957857066290003
+}
+
+==================================================
+FILE: outputs/multitimeframe_gru_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24879708886146545,
+  "log_loss": 0.6907404661178589,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.49301224736314864
+}
+
+==================================================
+FILE: outputs/multitimeframe_logistic/metrics.json
+==================================================
+{
+  "accuracy": 0.5238365816239559,
+  "precision": 0.540918855242187,
+  "recall": 0.8164417947913398,
+  "f1": 0.6507169056352118,
+  "brier": 0.24920194291953948,
+  "log_loss": 0.6915501753472032,
+  "confusion_matrix": [
+    [
+      1413,
+      6625
+    ],
+    [
+      1755,
+      7806
+    ]
+  ],
+  "roc_auc": 0.4970368823082514,
+  "best_C": 0.001
+}
+
+==================================================
+FILE: outputs/multitimeframe_lstm_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.543269503949088,
+  "precision": 0.543269503949088,
+  "recall": 1.0,
+  "f1": 0.7040500736377026,
+  "brier": 0.24879737198352814,
+  "log_loss": 0.6907410621643066,
+  "confusion_matrix": [
+    [
+      0,
+      8038
+    ],
+    [
+      0,
+      9561
+    ]
+  ],
+  "roc_auc": 0.4902663022643281
+}
+
+==================================================
+FILE: outputs/multitimeframe_rnn_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.5333257571452924,
+  "precision": 0.5421460730365183,
+  "recall": 0.9068089112017571,
+  "f1": 0.6785895980902438,
+  "brier": 0.2490510195493698,
+  "log_loss": 0.6912486553192139,
+  "confusion_matrix": [
+    [
+      716,
+      7322
+    ],
+    [
+      891,
+      8670
+    ]
+  ],
+  "roc_auc": 0.49617033243333575
+}
+
+==================================================
+FILE: outputs/rich_lstm_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.5298295454545454,
+  "precision": 0.5695020746887967,
+  "recall": 0.6896984924623115,
+  "f1": 0.6238636363636364,
+  "brier": 0.2495785653591156,
+  "log_loss": 0.6923637390136719,
+  "confusion_matrix": [
+    [
+      197,
+      415
+    ],
+    [
+      247,
+      549
+    ]
+  ],
+  "roc_auc": 0.515726097809308
+}
+
+==================================================
+FILE: outputs/rich_summary_fnn_seed42/metrics.json
+==================================================
+{
+  "accuracy": 0.5269886363636364,
+  "precision": 0.5725446428571429,
+  "recall": 0.6444723618090452,
+  "f1": 0.6063829787234043,
+  "brier": 0.25471181519087904,
+  "log_loss": 0.7030470615902626,
+  "confusion_matrix": [
+    [
+      229,
+      383
+    ],
+    [
+      283,
+      513
+    ]
+  ],
+  "roc_auc": 0.4913291949945807
+}
+
+==================================================
+FILE: outputs/symbol_validation.csv
+==================================================
+symbol,found,active,tradable,fractionable,exchange,name
+SPY,True,True,True,True,ARCA,State Street SPDR S&P 500 ETF Trust
+QQQ,True,True,True,True,NASDAQ,"Invesco QQQ Trust, Series 1"
+IWM,True,True,True,True,ARCA,iShares Russell 2000 ETF
+DIA,True,True,True,True,ARCA,State Street SPDR Dow Jones Industrial Average ETF Trust
+VTI,True,True,True,True,ARCA,Vanguard Morningstar Total Stock Market ETF
+RSP,True,True,True,True,ARCA,Invesco S&P 500 Equal Weight ETF
+MDY,True,True,True,True,ARCA,State Street SPDR S&P MIDCAP 400 ETF Trust
+IJR,True,True,True,True,ARCA,iShares Core S&P Small-Cap ETF
+XLK,True,True,True,True,ARCA,State Street Technology Select Sector SPDR ETF
+XLF,True,True,True,True,ARCA,State Street Financial Select Sector SPDR ETF
+XLV,True,True,True,True,ARCA,State Street Health Care Select Sector SPDR ETF
+XLE,True,True,True,True,ARCA,State Street Energy Select Sector SPDR ETF
+XLI,True,True,True,True,ARCA,State Street Industrial Select Sector SPDR ETF
+XLY,True,True,True,True,ARCA,State Street Consumer Discretionary Select Sector SPDR ETF
+XLP,True,True,True,True,ARCA,State Street Consumer Staples Select Sector SPDR ETF
+XLU,True,True,True,True,ARCA,State Street Utilities Select Sector SPDR ETF
+XLB,True,True,True,True,ARCA,State Street Materials Select Sector SPDR ETF
+XLRE,True,True,True,True,ARCA,State Street Real Estate Select Sector SPDR ETF
+SMH,True,True,True,True,NASDAQ,VanEck Semiconductor ETF
+ARKK,True,True,True,True,BATS,ARK Innovation ETF
+AAPL,True,True,True,True,NASDAQ,Apple Inc. Common Stock
+MSFT,True,True,True,True,NASDAQ,Microsoft Corporation Common Stock
+NVDA,True,True,True,True,NASDAQ,NVIDIA Corporation Common Stock
+AVGO,True,True,True,True,NASDAQ,Broadcom Inc. Common Stock
+AMD,True,True,True,True,NASDAQ,"Advanced Micro Devices, Inc. Common Stock"
+INTC,True,True,True,True,NASDAQ,Intel Corporation Common Stock
+QCOM,True,True,True,True,NASDAQ,QUALCOMM Incorporated Common Stock
+MU,True,True,True,True,NASDAQ,"Micron Technology, Inc. Common Stock"
+TXN,True,True,True,True,NASDAQ,Texas Instruments Incorporated Common Stock
+AMAT,True,True,True,True,NASDAQ,"Applied Materials, Inc. Common Stock"
+LRCX,True,True,True,True,NASDAQ,Lam Research Corporation Common Stock
+KLAC,True,True,True,True,NASDAQ,KLA Corporation Common Stock
+ADI,True,True,True,True,NASDAQ,"Analog Devices, Inc. Common Stock"
+CRM,True,True,True,True,NYSE,"Salesforce, Inc."
+ORCL,True,True,True,True,NYSE,Oracle Corp
+ADBE,True,True,True,True,NASDAQ,Adobe Inc. Common Stock
+NOW,True,True,True,True,NYSE,"SERVICENOW, INC."
+PANW,True,True,True,True,NASDAQ,"Palo Alto Networks, Inc. Common Stock"
+CRWD,True,True,True,True,NASDAQ,"CrowdStrike Holdings, Inc. Class A Common Stock"
+GOOGL,True,True,True,True,NASDAQ,Alphabet Inc. Class A Common Stock
+META,True,True,True,True,NASDAQ,"Meta Platforms, Inc. Class A Common Stock"
+NFLX,True,True,True,True,NASDAQ,"Netflix, Inc. Common Stock"
+TMUS,True,True,True,True,NASDAQ,"T-Mobile US, Inc. Common Stock"
+CSCO,True,True,True,True,NASDAQ,"Cisco Systems, Inc. Common Stock (DE)"
+AMZN,True,True,True,True,NASDAQ,"Amazon.com, Inc. Common Stock"
+TSLA,True,True,True,True,NASDAQ,"Tesla, Inc. Common Stock"
+WMT,True,True,True,True,NASDAQ,Walmart Inc. Common Stock
+COST,True,True,True,True,NASDAQ,Costco Wholesale Corporation Common Stock
+HD,True,True,True,True,NYSE,"Home Depot, Inc."
+LOW,True,True,True,True,NYSE,Lowe's Companies Inc.
+TGT,True,True,True,True,NYSE,Target Corporation
+NKE,True,True,True,True,NYSE,"Nike, Inc."
+MCD,True,True,True,True,NYSE,McDonald's Corporation
+SBUX,True,True,True,True,NASDAQ,Starbucks Corporation Common Stock
+BKNG,True,True,True,True,NASDAQ,Booking Holdings Inc. Common Stock
+ABNB,True,True,True,True,NASDAQ,"Airbnb, Inc. Class A Common Stock"
+UBER,True,True,True,True,NYSE,"Uber Technologies, Inc."
+DASH,True,True,True,True,NASDAQ,"DoorDash, Inc. Class A Common Stock"
+CMG,True,True,True,True,NYSE,"Chipotle Mexican Grill, Inc."
+JPM,True,True,True,True,NYSE,JPMorgan Chase & Co.
+BAC,True,True,True,True,NYSE,Bank of America Corporation
+WFC,True,True,True,True,NYSE,Wells Fargo & Co.
+C,True,True,True,True,NYSE,Citigroup Inc.
+GS,True,True,True,True,NYSE,Goldman Sachs Group Inc.
+MS,True,True,True,True,NYSE,Morgan Stanley
+BLK,True,True,True,True,NYSE,"Blackrock, Inc."
+SCHW,True,True,True,True,NYSE,The Charles Schwab Corporation
+AXP,True,True,True,True,NYSE,American Express Company
+V,True,True,True,True,NYSE,VISA Inc.
+MA,True,True,True,True,NYSE,Mastercard Incorporated
+COF,True,True,True,True,NYSE,Capital One Financial
+LLY,True,True,True,True,NYSE,Eli Lilly & Co.
+UNH,True,True,True,True,NYSE,UNITEDHEALTH GROUP INCORPORATED (Delaware)
+JNJ,True,True,True,True,NYSE,Johnson & Johnson
+ABBV,True,True,True,True,NYSE,ABBVIE INC.
+MRK,True,True,True,True,NYSE,"Merck & Co., Inc."
+PFE,True,True,True,True,NYSE,Pfizer Inc.
+TMO,True,True,True,True,NYSE,"Thermo Fisher Scientific, Inc."
+DHR,True,True,True,True,NYSE,Danaher Corporation
+AMGN,True,True,True,True,NASDAQ,Amgen Inc. Common Stock
+GILD,True,True,True,True,NASDAQ,"Gilead Sciences, Inc. Common Stock"
+ISRG,True,True,True,True,NASDAQ,"Intuitive Surgical, Inc. Common Stock"
+VRTX,True,True,True,True,NASDAQ,Vertex Pharmaceuticals Incorporated Common Stock
+CAT,True,True,True,True,NYSE,Caterpillar Inc.
+DE,True,True,True,True,NYSE,Deere & Company
+GE,True,True,True,True,NYSE,GE Aerospace
+HON,True,True,True,True,NASDAQ,Honeywell International Inc. Common Stock
+RTX,True,True,True,True,NYSE,RTX Corporation
+LMT,True,True,True,True,NYSE,Lockheed Martin Corp.
+BA,True,True,True,True,NYSE,Boeing Company
+UPS,True,True,True,True,NYSE,"United Parcel Service, Inc. Class B"
+UNP,True,True,True,True,NYSE,Union Pacific Corp.
+XOM,True,True,True,True,NYSE,ExxonMobil Holdings Corporation
+CVX,True,True,True,True,NYSE,Chevron Corporation
+COP,True,True,True,True,NYSE,ConocoPhillips
+SLB,True,True,True,True,NYSE,SLB Limited
+LIN,True,True,True,True,NASDAQ,Linde plc Ordinary Shares
+NEM,True,True,True,True,NYSE,Newmont Corporation
+NEE,True,True,True,True,NYSE,"NextEra Energy, Inc."
+AMT,True,True,True,True,NYSE,American Tower Corporation
+
+
+==================================================
+FILE: scripts/generate_demo_data.py
+==================================================
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+def main():
+    """Create synthetic OHLC data only for pipeline testing, never for reported market results."""
+    rng = np.random.default_rng(42)
+    dates = pd.bdate_range("2015-01-01", periods=1800, tz="America/New_York")
+    symbols = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL"]
+    rows = []
+
+    for symbol_index, symbol in enumerate(symbols):
+        price = 70.0 + 15.0 * symbol_index
+        for date in dates:
+            overnight = rng.normal(0.0002, 0.006)
+            intraday = rng.normal(0.0003, 0.012)
+            open_price = max(1.0, price * (1.0 + overnight))
+            close_price = max(1.0, open_price * (1.0 + intraday))
+            high = max(open_price, close_price) * (1.0 + abs(rng.normal(0, 0.004)))
+            low = min(open_price, close_price) * (1.0 - abs(rng.normal(0, 0.004)))
+            volume = int(rng.lognormal(mean=15.0, sigma=0.35))
+            rows.append([symbol, date, open_price, high, low, close_price, volume])
+            price = close_price
+
+    output = Path("data/raw/daily_bars.csv")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows, columns=["symbol", "timestamp", "open", "high", "low", "close", "volume"]).to_csv(output, index=False)
+    print(f"Saved synthetic demo data to {output}. Do not use it as real project evidence.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: scripts/validate_symbol_universe.py
+==================================================
+import argparse
+import os
+from pathlib import Path
+
+import pandas as pd
+import requests
+from dotenv import load_dotenv
+
+ASSETS_URL = "https://paper-api.alpaca.markets/v2/assets"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--symbols-file", default="configs/symbols_100.txt")
+    parser.add_argument("--output", default="outputs/symbol_validation.csv")
+    args = parser.parse_args()
+
+    load_dotenv()
+    key = os.getenv("ALPACA_API_KEY")
+    secret = os.getenv("ALPACA_SECRET_KEY")
+    if not key or not secret:
+        raise RuntimeError("Set ALPACA_API_KEY and ALPACA_SECRET_KEY in .env")
+
+    requested = [
+        line.strip().upper()
+        for line in Path(args.symbols_file).read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    response = requests.get(
+        ASSETS_URL,
+        headers={"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret},
+        params={"status": "active", "asset_class": "us_equity"},
+        timeout=60,
+    )
+    response.raise_for_status()
+    assets = {asset["symbol"]: asset for asset in response.json()}
+
+    rows = []
+    for symbol in requested:
+        asset = assets.get(symbol, {})
+        rows.append(
+            {
+                "symbol": symbol,
+                "found": bool(asset),
+                "active": asset.get("status") == "active",
+                "tradable": bool(asset.get("tradable", False)),
+                "fractionable": bool(asset.get("fractionable", False)),
+                "exchange": asset.get("exchange"),
+                "name": asset.get("name"),
+            }
+        )
+
+    result = pd.DataFrame(rows)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    result.to_csv(output, index=False)
+    print(result.to_string(index=False))
+    invalid = result[~(result["found"] & result["active"] & result["tradable"])]
+    print(f"\nUsable: {len(result) - len(invalid)}/{len(result)}")
+    if len(invalid):
+        print("Replace or remove these symbols before downloading:")
+        print(invalid[["symbol", "found", "active", "tradable"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/backtest.py
+==================================================
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+
+def performance_metrics(returns, periods_per_year=252):
+    returns = pd.Series(returns).fillna(0.0)
+    equity = (1.0 + returns).cumprod()
+    total_return = float(equity.iloc[-1] - 1.0) if len(equity) else 0.0
+    volatility = float(returns.std(ddof=1) * np.sqrt(periods_per_year)) if len(returns) > 1 else 0.0
+    annualized_return = float(equity.iloc[-1] ** (periods_per_year / len(returns)) - 1.0) if len(returns) else 0.0
+    sharpe = float((returns.mean() / returns.std(ddof=1)) * np.sqrt(periods_per_year)) if returns.std(ddof=1) > 0 else 0.0
+    drawdown = equity / equity.cummax() - 1.0
+    return {
+        "total_return": total_return,
+        "annualized_return": annualized_return,
+        "annualized_volatility": volatility,
+        "sharpe_ratio_no_risk_free_rate": sharpe,
+        "maximum_drawdown": float(drawdown.min()) if len(drawdown) else 0.0,
+        "positive_day_rate": float((returns > 0).mean()) if len(returns) else 0.0,
+        "number_of_days": int(len(returns)),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--predictions", required=True)
+    parser.add_argument("--data", required=False, help="Accepted for compatibility; metadata are already stored with predictions.")
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--probability-threshold", type=float, default=0.55)
+    parser.add_argument("--transaction-cost-bps", type=float, default=5.0)
+    args = parser.parse_args()
+
+    predictions = pd.read_csv(args.predictions, parse_dates=["target_date"])
+    required = {"symbol", "target_date", "probability_up", "executable_return"}
+    missing = required.difference(predictions.columns)
+    if missing:
+        raise ValueError(f"Predictions are missing backtest columns: {sorted(missing)}")
+
+    selected = predictions[predictions["probability_up"] >= args.probability_threshold].copy()
+    selected = selected.sort_values(["target_date", "probability_up"], ascending=[True, False])
+    selected = selected.groupby("target_date").head(args.top_k)
+    one_way_cost = args.transaction_cost_bps / 10000.0
+    selected["net_return"] = selected["executable_return"] - 2.0 * one_way_cost
+
+    daily = selected.groupby("target_date")["net_return"].mean().rename("strategy_return").to_frame()
+    all_dates = pd.Index(sorted(predictions["target_date"].unique()), name="target_date")
+    daily = daily.reindex(all_dates, fill_value=0.0)
+
+    spy = predictions[predictions["symbol"] == "SPY"].drop_duplicates("target_date").set_index("target_date")
+    daily["spy_return"] = spy["target_return"].reindex(all_dates).fillna(0.0)
+    daily["strategy_equity"] = (1.0 + daily["strategy_return"]).cumprod()
+    daily["spy_equity"] = (1.0 + daily["spy_return"]).cumprod()
+
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    selected.to_csv(output / "trades.csv", index=False)
+    daily.reset_index().to_csv(output / "portfolio_daily.csv", index=False)
+    metrics = {
+        "strategy": performance_metrics(daily["strategy_return"]),
+        "spy_buy_and_hold": performance_metrics(daily["spy_return"]),
+        "settings": vars(args),
+    }
+    with open(output / "backtest_metrics.json", "w", encoding="utf-8") as metrics_file:
+        json.dump(metrics, metrics_file, indent=2)
+
+    plt.figure(figsize=(10, 5))
+    plt.plot(daily.index, daily["strategy_equity"], label="Model top-k strategy")
+    plt.plot(daily.index, daily["spy_equity"], label="SPY buy and hold")
+    plt.xlabel("Target date")
+    plt.ylabel("Growth of $1")
+    plt.title("Historical Paper-Trading Backtest")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(output / "equity_curve.png", dpi=200)
+    plt.close()
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/baselines.py
+==================================================
+import argparse
+import json
+from pathlib import Path
+
+import joblib
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+from src.config import load_config
+from src.data.preprocess import prepare_data
+from src.metrics import classification_metrics
+
+
+def select_baseline_features(X, input_mode):
+    """Match the logistic baseline input to the FNN representation."""
+    if input_mode == "latest_summary":
+        return X[:, -1, :]
+    if input_mode == "flatten_sequence":
+        return X.reshape(len(X), -1)
+    raise ValueError(f"Unsupported baseline input_mode: {input_mode}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+    config = load_config(args.config)
+    if config["model"]["task"] != "classification":
+        raise ValueError("Baselines are defined for classification.")
+
+    output_dir = Path(config["project"]["output_dir"]) / "baselines"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    prepared = prepare_data(config, output_dir)
+
+    y_test = prepared.y_test.astype(int)
+    training_up_rate = float(np.mean(prepared.y_train))
+    always_up = np.ones_like(y_test, dtype=float)
+    constant = np.full_like(y_test, training_up_rate, dtype=float)
+
+    input_mode = config["model"].get("input_mode", "flatten_sequence")
+    if config["model"]["type"] == "lstm":
+        input_mode = "latest_summary"
+
+    X_train = select_baseline_features(prepared.X_train, input_mode)
+    X_test = select_baseline_features(prepared.X_test, input_mode)
+    scaler = StandardScaler().fit(X_train)
+
+    # L2 regularization is retained; class_weight is omitted so predicted
+    # probabilities reflect the observed class frequency more naturally.
+    logistic = LogisticRegression(C=0.1, max_iter=3000, solver="lbfgs")
+    logistic.fit(scaler.transform(X_train), prepared.y_train.astype(int))
+    logistic_probabilities = logistic.predict_proba(scaler.transform(X_test))[:, 1]
+    joblib.dump(
+        {"scaler": scaler, "model": logistic, "input_mode": input_mode},
+        output_dir / "logistic_regression.joblib",
+    )
+
+    comparison = {
+        "always_up": classification_metrics(y_test, always_up),
+        "constant_training_up_rate": classification_metrics(y_test, constant),
+        "logistic_regression": classification_metrics(y_test, logistic_probabilities),
+    }
+    with open(output_dir / "baseline_metrics.json", "w", encoding="utf-8") as file:
+        json.dump(comparison, file, indent=2)
+    print(json.dumps(comparison, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/config.py
+==================================================
+from pathlib import Path
+import random
+
+import numpy as np
+import torch
+import yaml
+
+
+def load_config(path):
+    with open(path, "r", encoding="utf-8") as config_file:
+        return yaml.safe_load(config_file)
+
+
+def save_config(config, path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as config_file:
+        yaml.safe_dump(config, config_file, sort_keys=False)
+
+
+def set_seed(seed):
+    """Make model initialization and data-loader shuffling reproducible."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+==================================================
+FILE: src/data/alpaca_downloader.py
+==================================================
+import argparse
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+from dotenv import load_dotenv
+from alpaca.data.enums import Adjustment, DataFeed
+from alpaca.data.historical import StockHistoricalDataClient
+from alpaca.data.requests import StockBarsRequest
+from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+
+
+def parse_timeframe(value):
+    mapping = {
+        "1Day": TimeFrame.Day,
+        "1Week": TimeFrame.Week,
+        "30Min": TimeFrame(30, TimeFrameUnit.Minute),
+    }
+    if value not in mapping:
+        raise ValueError(f"Unsupported timeframe {value}. Choose from {sorted(mapping)}")
+    return mapping[value]
+
+
+def download_bars(symbols, start, end, timeframe, output):
+    load_dotenv()
+    api_key = os.getenv("ALPACA_API_KEY")
+    secret_key = os.getenv("ALPACA_SECRET_KEY")
+    if not api_key or not secret_key:
+        raise RuntimeError("Set ALPACA_API_KEY and ALPACA_SECRET_KEY in .env before downloading data.")
+
+    feed_name = os.getenv("ALPACA_DATA_FEED", "iex").lower()
+    feed = DataFeed.IEX if feed_name == "iex" else DataFeed.SIP
+    client = StockHistoricalDataClient(api_key, secret_key)
+    request = StockBarsRequest(
+        symbol_or_symbols=list(symbols),
+        timeframe=parse_timeframe(timeframe),
+        start=datetime.fromisoformat(start).replace(tzinfo=timezone.utc),
+        end=datetime.fromisoformat(end).replace(tzinfo=timezone.utc),
+        adjustment=Adjustment.ALL,
+        feed=feed,
+    )
+    bars = client.get_stock_bars(request).df.reset_index()
+    if bars.empty:
+        raise RuntimeError("Alpaca returned no bars. Check symbols, dates, credentials, and feed access.")
+
+    bars = bars.rename(columns={"symbol": "symbol", "timestamp": "timestamp"})
+    wanted = ["symbol", "timestamp", "open", "high", "low", "close", "volume"]
+    bars = bars[wanted].sort_values(["symbol", "timestamp"])
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    bars.to_csv(output, index=False)
+    print(f"Saved {len(bars):,} rows for {bars['symbol'].nunique()} symbols to {output}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--symbols", nargs="+", required=True)
+    parser.add_argument("--start", required=True, help="YYYY-MM-DD")
+    parser.add_argument("--end", required=True, help="YYYY-MM-DD")
+    parser.add_argument("--timeframe", choices=["1Day", "1Week", "30Min"], default="1Day")
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    download_bars(args.symbols, args.start, args.end, args.timeframe, args.output)
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/data/bulk_alpaca_downloader.py
+==================================================
+import argparse
+import json
+import os
+import random
+import time
+from pathlib import Path
+
+import pandas as pd
+import requests
+from dotenv import load_dotenv
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+DATA_URL = "https://data.alpaca.markets/v2/stocks/bars"
+ASSETS_URL = "https://paper-api.alpaca.markets/v2/assets"
+
+
+def api_headers():
+    load_dotenv()
+    key = os.getenv("ALPACA_API_KEY")
+    secret = os.getenv("ALPACA_SECRET_KEY")
+    if not key or not secret:
+        raise RuntimeError("Set ALPACA_API_KEY and ALPACA_SECRET_KEY in .env")
+    return {
+        "APCA-API-KEY-ID": key,
+        "APCA-API-SECRET-KEY": secret,
+    }
+
+
+def create_session():
+    """Create one reusable HTTP session with connection pooling."""
+    retry = Retry(
+        total=0,
+        connect=0,
+        read=0,
+        status=0,
+        redirect=0,
+        raise_on_status=False,
+    )
+    session = requests.Session()
+    adapter = HTTPAdapter(max_retries=retry, pool_connections=20, pool_maxsize=20)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+
+def load_symbols_from_file(path):
+    symbols = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        symbol = line.strip().upper()
+        if symbol and not symbol.startswith("#"):
+            symbols.append(symbol)
+    return sorted(set(symbols))
+
+
+def get_active_symbols(session, headers, max_symbols=None):
+    response = request_with_retry(
+        session,
+        ASSETS_URL,
+        headers=headers,
+        params={"status": "active", "asset_class": "us_equity"},
+        connect_timeout=20,
+        read_timeout=90,
+        max_attempts=8,
+    )
+    exchanges = {"NASDAQ", "NYSE", "ARCA", "NYSEARCA", "BATS", "AMEX"}
+    symbols = sorted(
+        {
+            asset["symbol"]
+            for asset in response.json()
+            if asset.get("tradable")
+            and asset.get("status") == "active"
+            and asset.get("exchange") in exchanges
+        }
+    )
+    return symbols[:max_symbols] if max_symbols else symbols
+
+
+def request_with_retry(
+    session,
+    url,
+    headers,
+    params,
+    connect_timeout=30,
+    read_timeout=180,
+    max_attempts=10,
+):
+    """Retry HTTP errors, DNS/connect timeouts, and interrupted reads."""
+    retryable_statuses = {408, 425, 429, 500, 502, 503, 504}
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            response = session.get(
+                url,
+                headers=headers,
+                params=params,
+                timeout=(connect_timeout, read_timeout),
+            )
+
+            if response.status_code in retryable_statuses:
+                retry_after = response.headers.get("Retry-After")
+                if retry_after and retry_after.isdigit():
+                    wait = float(retry_after)
+                else:
+                    wait = min(120.0, 2 ** (attempt - 1)) + random.uniform(0.0, 1.0)
+
+                print(
+                    f"HTTP {response.status_code} on attempt {attempt}/{max_attempts}; "
+                    f"retrying in {wait:.1f}s"
+                )
+                time.sleep(wait)
+                continue
+
+            response.raise_for_status()
+            return response
+
+        except (
+            requests.exceptions.ConnectTimeout,
+            requests.exceptions.ReadTimeout,
+            requests.exceptions.ConnectionError,
+            requests.exceptions.ChunkedEncodingError,
+        ) as error:
+            if attempt == max_attempts:
+                raise RuntimeError(
+                    f"Alpaca request failed after {max_attempts} attempts: {error}"
+                ) from error
+
+            wait = min(120.0, 2 ** (attempt - 1)) + random.uniform(0.0, 1.0)
+            print(
+                f"Network error on attempt {attempt}/{max_attempts}: "
+                f"{type(error).__name__}. Retrying in {wait:.1f}s"
+            )
+            time.sleep(wait)
+
+    raise RuntimeError("Unexpected retry-loop exit")
+
+
+def chunks(values, size):
+    for start in range(0, len(values), size):
+        yield values[start:start + size]
+
+
+def load_checkpoint(path):
+    if not path.exists():
+        return {"completed_batches": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_checkpoint(path, checkpoint):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(checkpoint, indent=2), encoding="utf-8")
+    temporary.replace(path)
+
+
+def download_one_batch(
+    session,
+    headers,
+    symbols,
+    timeframe,
+    start,
+    end,
+    feed,
+    adjustment,
+    page_limit,
+    batch_file,
+):
+    """Download every page for one symbol batch, then atomically save it."""
+    rows = []
+    page_token = None
+    page_number = 0
+
+    while True:
+        page_number += 1
+        params = {
+            "symbols": ",".join(symbols),
+            "timeframe": timeframe,
+            "start": start,
+            "end": end,
+            "limit": page_limit,
+            "feed": feed,
+            "adjustment": adjustment,
+            "sort": "asc",
+        }
+        if page_token:
+            params["page_token"] = page_token
+
+        response = request_with_retry(
+            session,
+            DATA_URL,
+            headers=headers,
+            params=params,
+            connect_timeout=30,
+            read_timeout=300,
+            max_attempts=10,
+        )
+        payload = response.json()
+
+        page_rows = 0
+        for symbol, bars in payload.get("bars", {}).items():
+            for bar in bars:
+                rows.append(
+                    {
+                        "symbol": symbol,
+                        "timestamp": bar["t"],
+                        "open": bar["o"],
+                        "high": bar["h"],
+                        "low": bar["l"],
+                        "close": bar["c"],
+                        "volume": bar["v"],
+                    }
+                )
+                page_rows += 1
+
+        print(
+            f"  page {page_number}: {page_rows:,} bars "
+            f"(batch total {len(rows):,})"
+        )
+
+        page_token = payload.get("next_page_token")
+        if not page_token:
+            break
+
+    temporary = batch_file.with_suffix(batch_file.suffix + ".tmp")
+    pd.DataFrame(rows).to_csv(temporary, index=False)
+    temporary.replace(batch_file)
+    return len(rows)
+
+
+def combine_batches(batch_directory, output):
+    files = sorted(batch_directory.glob("batch_*.csv"))
+    if not files:
+        raise RuntimeError("No completed batch files were found")
+
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    wrote_header = False
+
+    for batch_file in files:
+        frame = pd.read_csv(batch_file)
+        if frame.empty:
+            continue
+        frame.to_csv(
+            temporary,
+            mode="a",
+            header=not wrote_header,
+            index=False,
+        )
+        wrote_header = True
+
+    if not wrote_header:
+        raise RuntimeError("Completed batches did not contain any bars")
+
+    frame = pd.read_csv(temporary, parse_dates=["timestamp"])
+    frame = frame.sort_values(["symbol", "timestamp"]).drop_duplicates(
+        ["symbol", "timestamp"]
+    )
+    frame.to_csv(output, index=False)
+    temporary.unlink()
+    return len(frame), frame["symbol"].nunique()
+
+
+def download_bars(
+    symbols,
+    timeframe,
+    start,
+    end,
+    output,
+    feed="iex",
+    adjustment="all",
+    symbol_chunk_size=20,
+    page_limit=10000,
+    restart=False,
+):
+    """
+    Download in resumable symbol batches.
+
+    A completed symbol batch is never downloaded again unless --restart is
+    supplied. If a page fails, only the current symbol batch is retried.
+    """
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    work_directory = output.parent / f".{output.stem}_{timeframe}_download"
+    batch_directory = work_directory / "batches"
+    checkpoint_file = work_directory / "checkpoint.json"
+
+    if restart and work_directory.exists():
+        import shutil
+        shutil.rmtree(work_directory)
+
+    batch_directory.mkdir(parents=True, exist_ok=True)
+    checkpoint = load_checkpoint(checkpoint_file)
+    completed = set(checkpoint.get("completed_batches", []))
+
+    session = create_session()
+    headers = api_headers()
+    symbol_batches = list(chunks(symbols, symbol_chunk_size))
+
+    for batch_index, symbol_batch in enumerate(symbol_batches):
+        batch_key = f"{batch_index:04d}"
+        batch_file = batch_directory / f"batch_{batch_key}.csv"
+
+        if batch_key in completed and batch_file.exists():
+            print(
+                f"{timeframe}: batch {batch_index + 1}/{len(symbol_batches)} "
+                f"already complete; skipping"
+            )
+            continue
+
+        print(
+            f"{timeframe}: batch {batch_index + 1}/{len(symbol_batches)}, "
+            f"{len(symbol_batch)} symbols"
+        )
+
+        row_count = download_one_batch(
+            session=session,
+            headers=headers,
+            symbols=symbol_batch,
+            timeframe=timeframe,
+            start=start,
+            end=end,
+            feed=feed,
+            adjustment=adjustment,
+            page_limit=page_limit,
+            batch_file=batch_file,
+        )
+
+        completed.add(batch_key)
+        checkpoint = {
+            "timeframe": timeframe,
+            "start": start,
+            "end": end,
+            "feed": feed,
+            "symbol_chunk_size": symbol_chunk_size,
+            "completed_batches": sorted(completed),
+            "last_completed_batch_rows": row_count,
+        }
+        save_checkpoint(checkpoint_file, checkpoint)
+
+    total_rows, symbol_count = combine_batches(batch_directory, output)
+    print(
+        f"Saved {total_rows:,} {timeframe} bars for "
+        f"{symbol_count:,} symbols to {output}"
+    )
+    print(f"Resume/checkpoint data remain in {work_directory}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--symbols-file")
+    source.add_argument("--all-active", action="store_true")
+    parser.add_argument("--max-symbols", type=int)
+    parser.add_argument("--timeframe", required=True)
+    parser.add_argument("--start", required=True)
+    parser.add_argument("--end", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--feed", default=os.getenv("ALPACA_DATA_FEED", "iex"))
+    parser.add_argument("--adjustment", default="all")
+    parser.add_argument("--symbol-chunk-size", type=int, default=20)
+    parser.add_argument("--page-limit", type=int, default=10000)
+    parser.add_argument("--restart", action="store_true")
+    args = parser.parse_args()
+
+    session = create_session()
+    request_headers = api_headers()
+
+    if args.symbols_file:
+        symbols = load_symbols_from_file(args.symbols_file)
+    else:
+        symbols = get_active_symbols(
+            session,
+            request_headers,
+            args.max_symbols,
+        )
+
+    if not symbols:
+        raise RuntimeError("The symbol universe is empty")
+
+    print(f"Universe: {len(symbols):,} symbols")
+    download_bars(
+        symbols=symbols,
+        timeframe=args.timeframe,
+        start=args.start,
+        end=args.end,
+        output=args.output,
+        feed=args.feed,
+        adjustment=args.adjustment,
+        symbol_chunk_size=args.symbol_chunk_size,
+        page_limit=args.page_limit,
+        restart=args.restart,
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/data/multitimeframe.py
+==================================================
+from dataclasses import dataclass
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+from src.data.preprocess import add_pattern_features, get_feature_names, load_bars
+
+
+@dataclass
+class MultiTimeframeData:
+    target_train: np.ndarray
+    context_train: np.ndarray
+    y_train: np.ndarray
+    meta_train: pd.DataFrame
+    target_validation: np.ndarray
+    context_validation: np.ndarray
+    y_validation: np.ndarray
+    meta_validation: pd.DataFrame
+    target_test: np.ndarray
+    context_test: np.ndarray
+    y_test: np.ndarray
+    meta_test: pd.DataFrame
+    target_holdout: np.ndarray
+    context_holdout: np.ndarray
+    y_holdout: np.ndarray
+    meta_holdout: pd.DataFrame
+    feature_names: list
+    timeframe_names: list
+
+
+def parse_duration(value):
+    value = value.lower().strip()
+    units = {"min": "minutes", "hour": "hours", "day": "days", "week": "weeks"}
+    for suffix, keyword in units.items():
+        if value.endswith(suffix):
+            return pd.Timedelta(**{keyword: int(value[:-len(suffix)])})
+    raise ValueError(f"Unsupported duration: {value}")
+
+
+def feature_frame(path, duration, include_volume):
+    bars = load_bars(path)
+    names = get_feature_names(include_volume)
+    frames = []
+    for symbol, group in bars.groupby("symbol", sort=False):
+        featured = add_pattern_features(group, include_volume).copy()
+        featured["available_at"] = featured["timestamp"] + parse_duration(duration)
+        featured["symbol"] = symbol
+        frames.append(featured.dropna(subset=names))
+    return pd.concat(frames, ignore_index=True), names
+
+
+def build_multitimeframe_examples(config):
+    data = config["data"]
+    include_volume = bool(data.get("include_volume", True))
+    target_name = data.get("target_timeframe", "1day")
+    timeframe_names = list(data["timeframes"])
+    if target_name not in timeframe_names:
+        raise ValueError("target_timeframe must be present in data.timeframes")
+
+    frames = {}
+    feature_names = None
+    for name, settings in data["timeframes"].items():
+        print(f"Loading {name} from {settings['path']}")
+        frame, names = feature_frame(settings["path"], settings["duration"], include_volume)
+        frames[name] = frame
+        feature_names = names
+
+    target_window = int(data.get("target_window", 100))
+    target = frames[target_name]
+    target_sequences, context_vectors, labels, metadata = [], [], [], []
+
+    common_symbols = set(target["symbol"])
+    for name in timeframe_names:
+        common_symbols &= set(frames[name]["symbol"])
+    print(f"Symbols present in every timeframe: {len(common_symbols):,}")
+
+    for symbol in sorted(common_symbols):
+        target_rows = target[target["symbol"] == symbol].sort_values("available_at").reset_index(drop=True)
+        target_rows["next_close"] = target_rows["close"].shift(-1)
+        target_rows["next_open"] = target_rows["open"].shift(-1)
+        target_rows["target_return"] = target_rows["next_close"] / target_rows["close"] - 1.0
+        target_rows["executable_return"] = target_rows["next_close"] / target_rows["next_open"] - 1.0
+        target_rows["direction"] = (target_rows["target_return"] > 0).astype(np.float32)
+
+        lookups = {
+            name: frames[name][frames[name]["symbol"] == symbol].sort_values("available_at").reset_index(drop=True)
+            for name in timeframe_names
+        }
+        available_arrays = {
+            name: lookups[name]["available_at"].astype("int64").to_numpy()
+            for name in timeframe_names
+        }
+
+        for end in range(target_window - 1, len(target_rows) - 1):
+            decision_time = target_rows.loc[end, "available_at"]
+            target_sequence = target_rows.loc[end - target_window + 1:end, feature_names]
+            if target_sequence.isna().any().any():
+                continue
+
+            summaries = []
+            valid = True
+            for name in timeframe_names:
+                positions = available_arrays[name]
+                index = np.searchsorted(positions, decision_time.value, side="right") - 1
+                if index < 0:
+                    valid = False
+                    break
+                summaries.append(lookups[name].loc[index, feature_names].to_numpy(np.float32))
+            if not valid:
+                continue
+
+            target_sequences.append(target_sequence.to_numpy(np.float32))
+            context_vectors.append(np.stack(summaries))
+            labels.append(target_rows.loc[end, "direction"])
+            metadata.append(
+                {
+                    "symbol": symbol,
+                    "feature_end": target_rows.loc[end, "timestamp"],
+                    "decision_time": decision_time,
+                    "target_date": target_rows.loc[end + 1, "timestamp"],
+                    "target_return": target_rows.loc[end, "target_return"],
+                    "executable_return": target_rows.loc[end, "executable_return"],
+                    "direction": target_rows.loc[end, "direction"],
+                }
+            )
+
+    if not target_sequences:
+        raise ValueError("No synchronized multi-timeframe examples could be created")
+    return (
+        np.stack(target_sequences),
+        np.stack(context_vectors),
+        np.asarray(labels, np.float32),
+        pd.DataFrame(metadata),
+        feature_names,
+        timeframe_names,
+    )
+
+
+def assign_splits(metadata, data_config):
+    dates = pd.to_datetime(metadata["target_date"], utc=True)
+    holdout_start = pd.Timestamp(data_config["final_holdout_start"], tz="UTC")
+    development_dates = np.array(sorted(dates[dates < holdout_start].unique()))
+    holdout_dates = dates >= holdout_start
+    if not len(development_dates) or not holdout_dates.any():
+        raise ValueError("Need target rows both before and after final_holdout_start")
+    train_fraction = float(data_config.get("train_fraction", 0.70))
+    validation_fraction = float(data_config.get("validation_fraction", 0.15))
+    train_end = int(len(development_dates) * train_fraction)
+    validation_end = int(len(development_dates) * (train_fraction + validation_fraction))
+    train_dates = set(development_dates[:train_end])
+    validation_dates = set(development_dates[train_end:validation_end])
+    test_dates = set(development_dates[validation_end:])
+    result = metadata.copy()
+    result["split"] = np.where(
+        holdout_dates,
+        "holdout",
+        np.where(dates.isin(train_dates), "train", np.where(dates.isin(validation_dates), "validation", "test")),
+    )
+    return result
+
+
+def prepare_multitimeframe_data(config, output_dir):
+    target, context, y, metadata, names, timeframe_names = build_multitimeframe_examples(config)
+    metadata = assign_splits(metadata, config["data"])
+    train_mask = metadata["split"].to_numpy() == "train"
+
+    target_scaler = StandardScaler().fit(target[train_mask].reshape(-1, target.shape[-1]))
+    target = target_scaler.transform(target.reshape(-1, target.shape[-1])).reshape(target.shape).astype(np.float32)
+    context_scalers = []
+    for timeframe_index in range(context.shape[1]):
+        scaler = StandardScaler().fit(context[train_mask, timeframe_index, :])
+        context[:, timeframe_index, :] = scaler.transform(context[:, timeframe_index, :])
+        context_scalers.append(scaler)
+    context = context.astype(np.float32)
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    joblib.dump(
+        {"target_scaler": target_scaler, "context_scalers": context_scalers, "timeframe_names": timeframe_names},
+        output_dir / "multitimeframe_scalers.joblib",
+    )
+    metadata.to_csv(output_dir / "multitimeframe_rows.csv", index=False)
+
+    values = {}
+    for split in ["train", "validation", "test", "holdout"]:
+        mask = metadata["split"].to_numpy() == split
+        values[split] = (target[mask], context[mask], y[mask], metadata.loc[mask].reset_index(drop=True))
+        if not len(values[split][0]):
+            raise ValueError(f"Split {split} is empty")
+    print(
+        f"Prepared {len(y):,} synchronized examples across {len(timeframe_names)} timeframes: "
+        + ", ".join(f"{key}={len(value[0]):,}" for key, value in values.items())
+    )
+    return MultiTimeframeData(
+        *values["train"],
+        *values["validation"],
+        *values["test"],
+        *values["holdout"],
+        names,
+        timeframe_names,
+    )
+
+
+==================================================
+FILE: src/data/preprocess.py
+==================================================
+from dataclasses import dataclass
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+RETURN_WINDOWS = (2, 3, 5, 10, 20, 25, 50)
+STRUCTURE_WINDOWS = (5, 10, 20, 25, 50, 100)
+SLOPE_WINDOWS = (5, 10, 20, 25)
+VOLATILITY_WINDOWS = (5, 10, 20, 25, 50)
+
+
+@dataclass
+class PreparedData:
+    X_train: np.ndarray
+    y_train: np.ndarray
+    meta_train: pd.DataFrame
+    X_validation: np.ndarray
+    y_validation: np.ndarray
+    meta_validation: pd.DataFrame
+    X_test: np.ndarray
+    y_test: np.ndarray
+    meta_test: pd.DataFrame
+    scaler: StandardScaler
+    feature_names: list
+
+
+def load_bars(path, symbols=None):
+    """Load, validate, UTC-normalize, sort, and de-duplicate OHLCV bars."""
+    bars = pd.read_csv(path)
+    required = {"symbol", "timestamp", "open", "high", "low", "close", "volume"}
+    missing = required.difference(bars.columns)
+    if missing:
+        raise ValueError(f"Missing required columns: {sorted(missing)}")
+    bars["timestamp"] = pd.to_datetime(bars["timestamp"], utc=True)
+    numbers = ["open", "high", "low", "close", "volume"]
+    bars[numbers] = bars[numbers].apply(pd.to_numeric, errors="coerce")
+    bars = bars.dropna(subset=numbers)
+    bars = bars[(bars[["open", "high", "low", "close"]] > 0).all(axis=1)]
+    bars = bars[bars["volume"] >= 0]
+    if symbols:
+        bars = bars[bars["symbol"].isin(symbols)]
+    bars = bars.sort_values(["symbol", "timestamp"]).drop_duplicates(["symbol", "timestamp"])
+    if bars.empty:
+        raise ValueError("No valid rows remain after loading and filtering.")
+    return bars.reset_index(drop=True)
+
+
+def _safe_divide(numerator, denominator):
+    denominator = denominator.replace(0, np.nan)
+    return (numerator / denominator).replace([np.inf, -np.inf], np.nan)
+
+
+def _rolling_log_slope(series, window):
+    """Trailing least-squares slope of log price on a normalized time axis."""
+    x = np.linspace(0.0, 1.0, window)
+    xc = x - x.mean()
+    denominator = np.sum(xc ** 2)
+
+    def slope(values):
+        if np.any(~np.isfinite(values)) or np.any(values <= 0):
+            return np.nan
+        y = np.log(values)
+        return float(np.sum(xc * (y - y.mean())) / denominator)
+
+    return series.rolling(window, min_periods=window).apply(slope, raw=True)
+
+
+def add_pattern_features(group, include_volume=True):
+    """
+    Create general pattern primitives from trailing information only.
+
+    No named chart pattern is hardcoded. The channels describe candle shape,
+    returns, range location, trend geometry, curvature, compression, volatility,
+    and volume so the model can learn combinations that resemble many patterns.
+    """
+    g = group.sort_values("timestamp").copy()
+    pc = g["close"].shift(1)
+    candle_range = g["high"] - g["low"]
+    body_top = g[["open", "close"]].max(axis=1)
+    body_bottom = g[["open", "close"]].min(axis=1)
+
+    # Previous-close log geometry and candle geometry.
+    g["open_prev_close_log"] = np.log(g["open"] / pc)
+    g["high_prev_close_log"] = np.log(g["high"] / pc)
+    g["low_prev_close_log"] = np.log(g["low"] / pc)
+    g["close_return_1"] = np.log(g["close"] / pc)
+    g["body_log"] = np.log(g["close"] / g["open"])
+    g["open_to_high_log"] = np.log(g["high"] / g["open"])
+    g["open_to_low_log"] = np.log(g["low"] / g["open"])
+    g["range_log"] = np.log(g["high"] / g["low"])
+    g["upper_wick_fraction"] = _safe_divide(g["high"] - body_top, candle_range)
+    g["lower_wick_fraction"] = _safe_divide(body_bottom - g["low"], candle_range)
+    g["body_fraction"] = _safe_divide((g["close"] - g["open"]).abs(), candle_range)
+    g["close_location"] = _safe_divide(g["close"] - g["low"], candle_range)
+    g["open_location"] = _safe_divide(g["open"] - g["low"], candle_range)
+    g["bullish_bar"] = (g["close"] > g["open"]).astype(float)
+
+    # Returns at pattern-relevant horizons.
+    for w in RETURN_WINDOWS:
+        g[f"close_return_{w}"] = np.log(g["close"] / g["close"].shift(w))
+
+    # Support/resistance proximity and rolling-range shape.
+    for w in STRUCTURE_WINDOWS:
+        rh = g["high"].rolling(w, min_periods=w).max()
+        rl = g["low"].rolling(w, min_periods=w).min()
+        width = np.log(rh / rl)
+        g[f"close_to_high_{w}"] = np.log(g["close"] / rh)
+        g[f"close_to_low_{w}"] = np.log(g["close"] / rl)
+        g[f"range_location_{w}"] = _safe_divide(g["close"] - rl, rh - rl)
+        g[f"rolling_width_{w}"] = width
+        g[f"width_change_{w}"] = width.diff()
+
+    # Trend-line geometry and convergence.
+    for w in SLOPE_WINDOWS:
+        cs = _rolling_log_slope(g["close"], w)
+        hs = _rolling_log_slope(g["high"], w)
+        ls = _rolling_log_slope(g["low"], w)
+        g[f"close_slope_{w}"] = cs
+        g[f"high_slope_{w}"] = hs
+        g[f"low_slope_{w}"] = ls
+        g[f"trendline_convergence_{w}"] = ls - hs
+
+    # Curvature and momentum changes.
+    g["close_slope_accel_5_20"] = g["close_slope_5"] - g["close_slope_20"]
+    g["close_slope_accel_10_25"] = g["close_slope_10"] - g["close_slope_25"]
+    g["momentum_change_5"] = g["close_return_5"] - g["close_return_5"].shift(5)
+    g["momentum_change_10"] = g["close_return_10"] - g["close_return_10"].shift(10)
+
+    # Volatility, true range, and compression/expansion.
+    true_range = pd.concat(
+        [g["high"] - g["low"], (g["high"] - pc).abs(), (g["low"] - pc).abs()],
+        axis=1,
+    ).max(axis=1)
+    normalized_tr = _safe_divide(true_range, pc)
+    for w in VOLATILITY_WINDOWS:
+        g[f"volatility_{w}"] = g["close_return_1"].rolling(w, min_periods=w).std()
+        g[f"mean_range_{w}"] = g["range_log"].rolling(w, min_periods=w).mean()
+        g[f"atr_fraction_{w}"] = normalized_tr.rolling(w, min_periods=w).mean()
+    g["range_ratio_5_20"] = _safe_divide(g["mean_range_5"], g["mean_range_20"])
+    g["range_ratio_10_25"] = _safe_divide(g["mean_range_10"], g["mean_range_25"])
+    g["volatility_ratio_5_20"] = _safe_divide(g["volatility_5"], g["volatility_20"])
+    g["volatility_ratio_10_50"] = _safe_divide(g["volatility_10"], g["volatility_50"])
+
+    if include_volume:
+        log_volume = np.log1p(g["volume"])
+        vm5 = g["volume"].rolling(5, min_periods=5).mean()
+        vm20 = g["volume"].rolling(20, min_periods=20).mean()
+        vs20 = g["volume"].rolling(20, min_periods=20).std()
+        g["volume_change_1"] = log_volume.diff()
+        g["volume_ratio_5"] = _safe_divide(g["volume"], vm5)
+        g["volume_ratio_20"] = _safe_divide(g["volume"], vm20)
+        g["volume_trend_5_20"] = _safe_divide(vm5, vm20)
+        g["volume_zscore_20"] = _safe_divide(g["volume"] - vm20, vs20)
+        g["return_volume_corr_20"] = g["close_return_1"].rolling(20, min_periods=20).corr(log_volume)
+
+    return g.replace([np.inf, -np.inf], np.nan)
+
+
+def get_feature_names(include_volume=True):
+    names = [
+        "open_prev_close_log", "high_prev_close_log", "low_prev_close_log",
+        "close_return_1", "body_log", "open_to_high_log", "open_to_low_log",
+        "range_log", "upper_wick_fraction", "lower_wick_fraction",
+        "body_fraction", "close_location", "open_location", "bullish_bar",
+    ]
+    names += [f"close_return_{w}" for w in RETURN_WINDOWS]
+    for w in STRUCTURE_WINDOWS:
+        names += [f"close_to_high_{w}", f"close_to_low_{w}", f"range_location_{w}",
+                  f"rolling_width_{w}", f"width_change_{w}"]
+    for w in SLOPE_WINDOWS:
+        names += [f"close_slope_{w}", f"high_slope_{w}", f"low_slope_{w}",
+                  f"trendline_convergence_{w}"]
+    names += ["close_slope_accel_5_20", "close_slope_accel_10_25",
+              "momentum_change_5", "momentum_change_10"]
+    for w in VOLATILITY_WINDOWS:
+        names += [f"volatility_{w}", f"mean_range_{w}", f"atr_fraction_{w}"]
+    names += ["range_ratio_5_20", "range_ratio_10_25",
+              "volatility_ratio_5_20", "volatility_ratio_10_50"]
+    if include_volume:
+        names += ["volume_change_1", "volume_ratio_5", "volume_ratio_20",
+                  "volume_trend_5_20", "volume_zscore_20", "return_volume_corr_20"]
+    return names
+
+
+def build_windows(bars, window_size, task, include_volume=True):
+    names = get_feature_names(include_volume)
+    sequences, targets, metadata = [], [], []
+    for symbol, raw in bars.groupby("symbol", sort=False):
+        rows = add_pattern_features(raw, include_volume).reset_index(drop=True)
+        rows["next_close"] = rows["close"].shift(-1)
+        rows["next_open"] = rows["open"].shift(-1)
+        rows["target_return"] = rows["next_close"] / rows["close"] - 1.0
+        rows["executable_return"] = rows["next_close"] / rows["next_open"] - 1.0
+        rows["direction"] = (rows["target_return"] > 0).astype(float)
+        for end in range(window_size - 1, len(rows) - 1):
+            window = rows.loc[end - window_size + 1:end, names]
+            if window.isna().any().any():
+                continue
+            target = rows.loc[end, "direction" if task == "classification" else "target_return"]
+            sequences.append(window.to_numpy(np.float32))
+            targets.append(np.float32(target))
+            metadata.append({
+                "symbol": symbol, "feature_end": rows.loc[end, "timestamp"],
+                "target_date": rows.loc[end + 1, "timestamp"],
+                "current_close": rows.loc[end, "close"], "next_open": rows.loc[end, "next_open"],
+                "next_close": rows.loc[end, "next_close"], "target_return": rows.loc[end, "target_return"],
+                "executable_return": rows.loc[end, "executable_return"],
+                "direction": rows.loc[end, "direction"],
+            })
+    if not sequences:
+        raise ValueError("No windows created. Use at least about 200 valid bars per symbol.")
+    return np.stack(sequences), np.asarray(targets), pd.DataFrame(metadata), names
+
+
+def assign_chronological_splits(metadata, train_fraction, validation_fraction):
+    dates = pd.to_datetime(metadata["target_date"], utc=True)
+    unique = np.array(sorted(dates.unique()))
+    train_end = max(1, int(len(unique) * train_fraction))
+    val_end = min(max(train_end + 1, int(len(unique) * (train_fraction + validation_fraction))), len(unique) - 1)
+    train_dates, val_dates = set(unique[:train_end]), set(unique[train_end:val_end])
+    result = metadata.copy()
+    result["target_date"] = dates
+    if "feature_end" in result:
+        result["feature_end"] = pd.to_datetime(result["feature_end"], utc=True)
+    result["split"] = np.where(dates.isin(train_dates), "train",
+                               np.where(dates.isin(val_dates), "validation", "test"))
+    return result
+
+
+def scale_from_training_only(X, metadata):
+    mask = metadata["split"].to_numpy() == "train"
+    scaler = StandardScaler().fit(X[mask].reshape(-1, X.shape[-1]))
+    scaled = scaler.transform(X.reshape(-1, X.shape[-1])).reshape(X.shape)
+    return scaled.astype(np.float32), scaler
+
+
+def prepare_data(config, output_dir):
+    dc = config["data"]
+    bars = load_bars(dc["path"], dc.get("symbols") or None)
+    include_volume = bool(dc.get("include_volume", True))
+    X, y, metadata, names = build_windows(
+        bars, int(dc["window_size"]), config["model"]["task"], include_volume
+    )
+    metadata = assign_chronological_splits(
+        metadata, float(dc["train_fraction"]), float(dc["validation_fraction"])
+    )
+    X, scaler = scale_from_training_only(X, metadata)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    joblib.dump(scaler, output_dir / "scaler.joblib")
+    processed = Path(dc["processed_rows_path"])
+    processed.parent.mkdir(parents=True, exist_ok=True)
+    metadata.to_csv(processed, index=False)
+    pd.Series(names, name="feature_name").to_csv(output_dir / "feature_names.csv", index=False)
+
+    parts = {}
+    for split in ("train", "validation", "test"):
+        mask = metadata["split"].to_numpy() == split
+        parts[split] = (X[mask], y[mask], metadata.loc[mask].reset_index(drop=True))
+        if not len(parts[split][0]):
+            raise ValueError(f"Chronological split '{split}' is empty.")
+    print(f"Prepared {len(X):,} examples: {X.shape[1]} bars x {X.shape[2]} feature channels.")
+    return PreparedData(
+        parts["train"][0], parts["train"][1], parts["train"][2],
+        parts["validation"][0], parts["validation"][1], parts["validation"][2],
+        parts["test"][0], parts["test"][1], parts["test"][2], scaler, names
+    )
+
+
+==================================================
+FILE: src/data/__init__.py
+==================================================
+
+
+==================================================
+FILE: src/datasets.py
+==================================================
+import torch
+from torch.utils.data import Dataset
+
+
+class WindowDataset(Dataset):
+    def __init__(self, X, y):
+        self.X = torch.as_tensor(X, dtype=torch.float32)
+        self.y = torch.as_tensor(y, dtype=torch.float32)
+
+    def __len__(self):
+        return len(self.y)
+
+    def __getitem__(self, index):
+        return self.X[index], self.y[index]
+
+
+==================================================
+FILE: src/download_multitimeframe.py
+==================================================
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--all-active", action="store_true")
+    parser.add_argument("--symbols-file")
+    parser.add_argument("--max-symbols", type=int)
+    parser.add_argument("--end", required=True)
+    parser.add_argument("--chunk-size", type=int, default=200)
+    args = parser.parse_args()
+
+    config = yaml.safe_load(Path(args.config).read_text())
+    for name, settings in config["data"]["timeframes"].items():
+        command = [
+            sys.executable, "-m", "src.data.bulk_alpaca_downloader",
+            "--timeframe", settings["alpaca_timeframe"],
+            "--start", settings["download_start"],
+            "--end", args.end,
+            "--output", settings["path"],
+            "--chunk-size", str(args.chunk_size),
+        ]
+        if args.symbols_file:
+            command += ["--symbols-file", args.symbols_file]
+        else:
+            command += ["--all-active"]
+            if args.max_symbols:
+                command += ["--max-symbols", str(args.max_symbols)]
+        print("\n", " ".join(command))
+        subprocess.run(command, check=True)
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/evaluate.py
+==================================================
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+from sklearn.calibration import calibration_curve
+from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
+
+from src.metrics import classification_metrics
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-dir", required=True)
+    args = parser.parse_args()
+    run_dir = Path(args.run_dir)
+    predictions = pd.read_csv(run_dir / "test_predictions.csv")
+    if "probability_up" not in predictions:
+        raise ValueError("Evaluation plots require classification probabilities.")
+
+    y_true = predictions["direction"].astype(int).to_numpy()
+    probabilities = predictions["probability_up"].to_numpy()
+    metrics = classification_metrics(y_true, probabilities)
+    with open(run_dir / "metrics.json", "w", encoding="utf-8") as metrics_file:
+        json.dump(metrics, metrics_file, indent=2)
+
+    ConfusionMatrixDisplay(np.asarray(metrics["confusion_matrix"]), display_labels=["Down", "Up"]).plot(cmap="Blues")
+    plt.tight_layout()
+    plt.savefig(run_dir / "confusion_matrix.png", dpi=200)
+    plt.close()
+
+    RocCurveDisplay.from_predictions(y_true, probabilities)
+    plt.tight_layout()
+    plt.savefig(run_dir / "roc_curve.png", dpi=200)
+    plt.close()
+
+    observed, predicted = calibration_curve(y_true, probabilities, n_bins=10, strategy="quantile")
+    plt.figure(figsize=(6, 6))
+    plt.plot([0, 1], [0, 1], "--", label="Perfect calibration")
+    plt.plot(predicted, observed, marker="o", label="Model")
+    plt.xlabel("Mean predicted probability")
+    plt.ylabel("Observed fraction of up days")
+    plt.title("Probability Calibration")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(run_dir / "calibration.png", dpi=200)
+    plt.close()
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/metrics.py
+==================================================
+import numpy as np
+from sklearn.metrics import (
+    accuracy_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    log_loss,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+
+
+def classification_metrics(y_true, probabilities, threshold=0.5):
+    y_true = np.asarray(y_true).astype(int)
+    probabilities = np.clip(np.asarray(probabilities), 1e-7, 1 - 1e-7)
+    predictions = (probabilities >= threshold).astype(int)
+    metrics = {
+        "accuracy": float(accuracy_score(y_true, predictions)),
+        "precision": float(precision_score(y_true, predictions, zero_division=0)),
+        "recall": float(recall_score(y_true, predictions, zero_division=0)),
+        "f1": float(f1_score(y_true, predictions, zero_division=0)),
+        "brier": float(brier_score_loss(y_true, probabilities)),
+        "log_loss": float(log_loss(y_true, probabilities, labels=[0, 1])),
+        "confusion_matrix": confusion_matrix(y_true, predictions, labels=[0, 1]).tolist(),
+    }
+    metrics["roc_auc"] = float(roc_auc_score(y_true, probabilities)) if len(np.unique(y_true)) == 2 else None
+    return metrics
+
+
+def regression_metrics(y_true, predictions):
+    y_true = np.asarray(y_true)
+    predictions = np.asarray(predictions)
+    error = predictions - y_true
+    return {
+        "mae": float(np.mean(np.abs(error))),
+        "rmse": float(np.sqrt(np.mean(error ** 2))),
+        "direction_accuracy": float(np.mean((predictions > 0) == (y_true > 0))),
+    }
+
+
+==================================================
+FILE: src/models/factory.py
+==================================================
+from src.models.fnn import FeedForwardNetwork
+from src.models.lstm import LSTMNetwork
+
+
+def create_model(config, window_size, feature_count):
+    model_config = config["model"]
+    model_type = model_config["type"]
+
+    if model_type == "fnn":
+        return FeedForwardNetwork(
+            window_size=window_size,
+            feature_count=feature_count,
+            hidden_sizes=model_config["hidden_sizes"],
+            dropout=float(model_config["dropout"]),
+            input_mode=model_config.get("input_mode", "flatten_sequence"),
+        )
+
+    if model_type == "lstm":
+        return LSTMNetwork(
+            feature_count=feature_count,
+            hidden_size=int(model_config["hidden_size"]),
+            num_layers=int(model_config["num_layers"]),
+            dropout=float(model_config["dropout"]),
+            projection_size=int(model_config.get("projection_size", 24)),
+        )
+
+    raise ValueError(f"Unknown model type: {model_type}")
+
+
+==================================================
+FILE: src/models/fnn.py
+==================================================
+from torch import nn
+
+
+class FeedForwardNetwork(nn.Module):
+    """
+    Feedforward classifier/regressor for either a flattened sequence or the
+    final multi-scale summary vector.
+
+    latest_summary uses x[:, -1, :]. The final row still contains trailing
+    5-100 bar returns, slopes, ranges, volatility, and volume context.
+    """
+
+    def __init__(
+        self,
+        window_size,
+        feature_count,
+        hidden_sizes,
+        dropout,
+        input_mode="flatten_sequence",
+    ):
+        super().__init__()
+        valid_modes = {"flatten_sequence", "latest_summary"}
+        if input_mode not in valid_modes:
+            raise ValueError(f"input_mode must be one of {sorted(valid_modes)}")
+
+        self.input_mode = input_mode
+        input_size = (
+            feature_count
+            if input_mode == "latest_summary"
+            else window_size * feature_count
+        )
+
+        layers = []
+        for hidden_size in hidden_sizes:
+            layers.extend(
+                [
+                    nn.Linear(input_size, hidden_size),
+                    nn.ReLU(),
+                    nn.BatchNorm1d(hidden_size),
+                    nn.Dropout(dropout),
+                ]
+            )
+            input_size = hidden_size
+        layers.append(nn.Linear(input_size, 1))
+        self.network = nn.Sequential(*layers)
+
+    def forward(self, x):
+        if self.input_mode == "latest_summary":
+            model_input = x[:, -1, :]
+        else:
+            model_input = x.flatten(start_dim=1)
+        return self.network(model_input).squeeze(-1)
+
+
+==================================================
+FILE: src/models/lstm.py
+==================================================
+from torch import nn
+
+
+class LSTMNetwork(nn.Module):
+    """
+    Sequence model for 100-bar geometric features.
+
+    A projection layer first compresses the 96 engineered channels at each
+    bar. This reduces LSTM parameter count and lets the recurrent layer focus
+    on how the compressed representation changes through time.
+    """
+
+    def __init__(
+        self,
+        feature_count,
+        hidden_size,
+        num_layers,
+        dropout,
+        projection_size=24,
+    ):
+        super().__init__()
+        self.input_projection = nn.Sequential(
+            nn.Linear(feature_count, projection_size),
+            nn.LayerNorm(projection_size),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+        )
+        effective_dropout = dropout if num_layers > 1 else 0.0
+        self.lstm = nn.LSTM(
+            input_size=projection_size,
+            hidden_size=hidden_size,
+            num_layers=num_layers,
+            batch_first=True,
+            dropout=effective_dropout,
+        )
+        self.output = nn.Sequential(
+            nn.LayerNorm(hidden_size),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_size, 1),
+        )
+
+    def forward(self, x):
+        projected = self.input_projection(x)
+        sequence_output, _ = self.lstm(projected)
+        return self.output(sequence_output[:, -1, :]).squeeze(-1)
+
+
+==================================================
+FILE: src/models/multitimeframe.py
+==================================================
+import torch
+from torch import nn
+
+
+class MultiTimeframeModel(nn.Module):
+    """Comparable FNN, RNN, GRU, and LSTM models for synchronized inputs."""
+
+    def __init__(self, model_type, feature_count, timeframe_count, direct_indices,
+                 projection_size=16, hidden_size=32, context_hidden=128,
+                 fusion_hidden=32, dropout=0.30):
+        super().__init__()
+        if model_type not in {"fnn", "rnn", "gru", "lstm"}:
+            raise ValueError("model.type must be fnn, rnn, gru, or lstm")
+        self.model_type = model_type
+        self.register_buffer("direct_indices", torch.tensor(direct_indices, dtype=torch.long))
+        self.context = nn.Sequential(
+            nn.Linear(timeframe_count * feature_count, context_hidden),
+            nn.LayerNorm(context_hidden), nn.ReLU(), nn.Dropout(dropout),
+            nn.Linear(context_hidden, 64), nn.ReLU(), nn.Dropout(dropout),
+        )
+        if model_type == "fnn":
+            fusion_input = 64
+        else:
+            self.projection = nn.Sequential(
+                nn.Linear(len(direct_indices), projection_size),
+                nn.LayerNorm(projection_size), nn.ReLU(), nn.Dropout(dropout),
+            )
+            recurrent = {"rnn": nn.RNN, "gru": nn.GRU, "lstm": nn.LSTM}[model_type]
+            kwargs = dict(input_size=projection_size, hidden_size=hidden_size, batch_first=True)
+            if model_type == "rnn":
+                kwargs["nonlinearity"] = "tanh"
+            self.recurrent = recurrent(**kwargs)
+            fusion_input = hidden_size + 64
+        self.output = nn.Sequential(
+            nn.Linear(fusion_input, fusion_hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(fusion_hidden, 1)
+        )
+
+    def forward(self, target_sequence, summaries):
+        context = self.context(summaries.flatten(start_dim=1))
+        if self.model_type == "fnn":
+            combined = context
+        else:
+            direct = torch.index_select(target_sequence, 2, self.direct_indices)
+            sequence, _ = self.recurrent(self.projection(direct))
+            combined = torch.cat([sequence[:, -1, :], context], dim=1)
+        return self.output(combined).squeeze(-1)
+
+
+==================================================
+FILE: src/models/__init__.py
+==================================================
+
+
+==================================================
+FILE: src/predict_latest.py
+==================================================
+import argparse
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+import torch
+
+from src.config import load_config
+from src.data.preprocess import add_pattern_features, get_feature_names, load_bars
+from src.models.factory import create_model
+
+
+def latest_windows(config):
+    data = config["data"]
+    include_volume = bool(data.get("include_volume", True))
+    names = get_feature_names(include_volume)
+    bars = load_bars(data["path"], data.get("symbols") or None)
+    window_size = int(data["window_size"])
+    sequences, rows = [], []
+
+    for symbol, raw in bars.groupby("symbol", sort=False):
+        featured = add_pattern_features(raw, include_volume).dropna(subset=names)
+        if len(featured) < window_size:
+            continue
+        latest = featured.iloc[-window_size:]
+        sequences.append(latest[names].to_numpy(np.float32))
+        rows.append({
+            "symbol": symbol,
+            "prediction_as_of": latest.iloc[-1]["timestamp"],
+            "last_close": float(latest.iloc[-1]["close"]),
+        })
+
+    if not sequences:
+        raise ValueError("No symbol has enough valid bars for a prediction window.")
+    return np.stack(sequences), pd.DataFrame(rows), names
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-dir", required=True)
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--output", default=None)
+    args = parser.parse_args()
+
+    run_dir = Path(args.run_dir)
+    config = load_config(args.config)
+    checkpoint = torch.load(run_dir / "best_model.pt", map_location="cpu")
+    scaler = joblib.load(run_dir / "scaler.joblib")
+    X, result, names = latest_windows(config)
+    if names != checkpoint["feature_names"]:
+        raise ValueError("Current feature order differs from the trained model.")
+
+    X = scaler.transform(X.reshape(-1, X.shape[-1])).reshape(X.shape).astype(np.float32)
+    model = create_model(config, checkpoint["window_size"], checkpoint["feature_count"])
+    model.load_state_dict(checkpoint["state_dict"])
+    model.eval()
+
+    with torch.no_grad():
+        raw = model(torch.from_numpy(X))
+        if checkpoint["task"] == "classification":
+            result["probability_up"] = torch.sigmoid(raw).numpy()
+        else:
+            result["predicted_return"] = raw.numpy()
+            result["probability_up"] = 1.0 / (1.0 + np.exp(-result["predicted_return"] * 100.0))
+
+    result = result.sort_values("probability_up", ascending=False)
+    output = Path(args.output) if args.output else run_dir / "latest_predictions.csv"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    result.to_csv(output, index=False)
+    print(result.to_string(index=False))
+    print(f"Saved latest rankings to {output}")
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/train.py
+==================================================
+import argparse
+import copy
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+from torch.utils.data import DataLoader
+import matplotlib.pyplot as plt
+
+from src.config import load_config, save_config, set_seed
+from src.data.preprocess import prepare_data
+from src.datasets import WindowDataset
+from src.metrics import classification_metrics, regression_metrics
+from src.models.factory import create_model
+
+
+def predict_batches(model, loader, device, task):
+    model.eval()
+    outputs = []
+    with torch.no_grad():
+        for X_batch, _ in loader:
+            raw = model(X_batch.to(device))
+            values = torch.sigmoid(raw) if task == "classification" else raw
+            outputs.append(values.cpu().numpy())
+    return np.concatenate(outputs)
+
+
+def train_model(config):
+    seed = int(config["project"]["seed"])
+    set_seed(seed)
+    output_dir = Path(config["project"]["output_dir"])
+    output_dir.mkdir(parents=True, exist_ok=True)
+    save_config(config, output_dir / "config_used.yaml")
+
+    prepared = prepare_data(config, output_dir)
+    batch_size = int(config["training"]["batch_size"])
+    loaders = {
+        "train": DataLoader(WindowDataset(prepared.X_train, prepared.y_train), batch_size=batch_size, shuffle=True),
+        "validation": DataLoader(WindowDataset(prepared.X_validation, prepared.y_validation), batch_size=batch_size, shuffle=False),
+        "test": DataLoader(WindowDataset(prepared.X_test, prepared.y_test), batch_size=batch_size, shuffle=False),
+    }
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = create_model(config, prepared.X_train.shape[1], prepared.X_train.shape[2]).to(device)
+    task = config["model"]["task"]
+    criterion = nn.BCEWithLogitsLoss() if task == "classification" else nn.MSELoss()
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=float(config["training"]["learning_rate"]),
+        weight_decay=float(config["training"]["weight_decay"]),
+    )
+
+    best_state = None
+    best_validation_loss = float("inf")
+    epochs_without_improvement = 0
+    history = []
+
+    for epoch in range(1, int(config["training"]["epochs"]) + 1):
+        model.train()
+        train_losses = []
+        for X_batch, y_batch in loaders["train"]:
+            X_batch = X_batch.to(device)
+            y_batch = y_batch.to(device)
+            optimizer.zero_grad()
+            loss = criterion(model(X_batch), y_batch)
+            loss.backward()
+            optimizer.step()
+            train_losses.append(loss.item())
+
+        model.eval()
+        validation_losses = []
+        with torch.no_grad():
+            for X_batch, y_batch in loaders["validation"]:
+                validation_losses.append(criterion(model(X_batch.to(device)), y_batch.to(device)).item())
+
+        train_loss = float(np.mean(train_losses))
+        validation_loss = float(np.mean(validation_losses))
+        history.append({"epoch": epoch, "train_loss": train_loss, "validation_loss": validation_loss})
+        print(f"Epoch {epoch:03d} train={train_loss:.6f} validation={validation_loss:.6f}")
+
+        if validation_loss < best_validation_loss - 1e-6:
+            best_validation_loss = validation_loss
+            best_state = copy.deepcopy(model.state_dict())
+            epochs_without_improvement = 0
+        else:
+            epochs_without_improvement += 1
+            if epochs_without_improvement >= int(config["training"]["patience"]):
+                print("Early stopping: validation loss stopped improving.")
+                break
+
+    model.load_state_dict(best_state)
+    torch.save({
+        "state_dict": model.state_dict(),
+        "window_size": prepared.X_train.shape[1],
+        "feature_count": prepared.X_train.shape[2],
+        "feature_names": prepared.feature_names,
+        "task": task,
+    }, output_dir / "best_model.pt")
+
+    history_frame = pd.DataFrame(history)
+    history_frame.to_csv(output_dir / "history.csv", index=False)
+    plt.figure(figsize=(8, 5))
+    plt.plot(history_frame["epoch"], history_frame["train_loss"], label="Training")
+    plt.plot(history_frame["epoch"], history_frame["validation_loss"], label="Validation")
+    plt.xlabel("Epoch")
+    plt.ylabel("Loss")
+    plt.title("Training and Validation Loss")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(output_dir / "training_curve.png", dpi=200)
+    plt.close()
+
+    test_values = predict_batches(model, loaders["test"], device, task)
+    predictions = prepared.meta_test.copy()
+    if task == "classification":
+        predictions["probability_up"] = test_values
+        predictions["predicted_direction"] = (test_values >= float(config["training"]["decision_threshold"])).astype(int)
+        metrics = classification_metrics(prepared.y_test, test_values, float(config["training"]["decision_threshold"]))
+    else:
+        predictions["predicted_return"] = test_values
+        predictions["probability_up"] = 1.0 / (1.0 + np.exp(-test_values * 100.0))
+        metrics = regression_metrics(prepared.y_test, test_values)
+
+    predictions.to_csv(output_dir / "test_predictions.csv", index=False)
+    with open(output_dir / "metrics.json", "w", encoding="utf-8") as metrics_file:
+        json.dump(metrics, metrics_file, indent=2)
+    print(json.dumps(metrics, indent=2))
+    return output_dir
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+    train_model(load_config(args.config))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/train_multitimeframe.py
+==================================================
+import argparse
+import copy
+import json
+from pathlib import Path
+
+import numpy as np
+import torch
+import yaml
+from sklearn.linear_model import LogisticRegression
+from torch import nn
+from torch.utils.data import DataLoader, Dataset
+
+from src.data.multitimeframe import prepare_multitimeframe_data
+from src.metrics import classification_metrics
+from src.models.multitimeframe import MultiTimeframeHybrid
+
+DIRECT_NAMES = [
+    "open_prev_close_log", "high_prev_close_log", "low_prev_close_log", "close_return_1",
+    "body_log", "open_to_high_log", "open_to_low_log", "range_log",
+    "upper_wick_fraction", "lower_wick_fraction", "body_fraction", "close_location",
+    "open_location", "bullish_bar", "volume_change_1",
+]
+
+
+class MultiDataset(Dataset):
+    def __init__(self, target, context, labels):
+        self.target = torch.tensor(target, dtype=torch.float32)
+        self.context = torch.tensor(context, dtype=torch.float32)
+        self.labels = torch.tensor(labels, dtype=torch.float32)
+
+    def __len__(self):
+        return len(self.labels)
+
+    def __getitem__(self, index):
+        return self.target[index], self.context[index], self.labels[index]
+
+
+def raw_predictions(model, loader, device):
+    values = []
+    model.eval()
+    with torch.no_grad():
+        for target, context, _ in loader:
+            values.append(model(target.to(device), context.to(device)).cpu().numpy())
+    return np.concatenate(values)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True)
+    args = parser.parse_args()
+    config = yaml.safe_load(Path(args.config).read_text())
+    output = Path(config["project"]["output_dir"])
+    output.mkdir(parents=True, exist_ok=True)
+    data = prepare_multitimeframe_data(config, output)
+
+    torch.manual_seed(int(config["project"].get("seed", 42)))
+    direct_indices = [data.feature_names.index(name) for name in DIRECT_NAMES]
+    model = MultiTimeframeHybrid(
+        len(data.feature_names),
+        len(data.timeframe_names),
+        direct_indices,
+        projection=int(config["model"].get("projection_size", 16)),
+        hidden=int(config["model"].get("lstm_hidden_size", 32)),
+        context_hidden=int(config["model"].get("context_hidden_size", 128)),
+        dropout=float(config["model"].get("dropout", 0.30)),
+    )
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model.to(device)
+    print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}; device={device}")
+
+    batch_size = int(config["training"].get("batch_size", 128))
+    train_loader = DataLoader(MultiDataset(data.target_train, data.context_train, data.y_train), batch_size, shuffle=True)
+    validation_loader = DataLoader(MultiDataset(data.target_validation, data.context_validation, data.y_validation), batch_size)
+    test_loader = DataLoader(MultiDataset(data.target_test, data.context_test, data.y_test), batch_size)
+    holdout_loader = DataLoader(MultiDataset(data.target_holdout, data.context_holdout, data.y_holdout), batch_size)
+
+    criterion = nn.BCEWithLogitsLoss()
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=float(config["training"].get("learning_rate", 0.0001)),
+        weight_decay=float(config["training"].get("weight_decay", 0.001)),
+    )
+    best_state, best_loss, stale = None, float("inf"), 0
+    for epoch in range(1, int(config["training"].get("epochs", 100)) + 1):
+        model.train()
+        train_losses = []
+        for target, context, labels in train_loader:
+            optimizer.zero_grad()
+            loss = criterion(model(target.to(device), context.to(device)), labels.to(device))
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            train_losses.append(loss.item())
+        model.eval()
+        validation_losses = []
+        with torch.no_grad():
+            for target, context, labels in validation_loader:
+                validation_losses.append(criterion(model(target.to(device), context.to(device)), labels.to(device)).item())
+        train_loss, validation_loss = np.mean(train_losses), np.mean(validation_losses)
+        print(f"Epoch {epoch:03d} train={train_loss:.6f} validation={validation_loss:.6f}")
+        if validation_loss < best_loss - 1e-6:
+            best_loss, stale, best_state = validation_loss, 0, copy.deepcopy(model.state_dict())
+        else:
+            stale += 1
+            if stale >= int(config["training"].get("patience", 15)):
+                print("Early stopping")
+                break
+    model.load_state_dict(best_state)
+
+    validation_raw = raw_predictions(model, validation_loader, device)
+    calibrator = LogisticRegression(C=1e6, max_iter=1000).fit(validation_raw.reshape(-1, 1), data.y_validation.astype(int))
+    test_raw = raw_predictions(model, test_loader, device)
+    test_probability = calibrator.predict_proba(test_raw.reshape(-1, 1))[:, 1]
+    prediction_frame = data.meta_test.copy()
+    prediction_frame["raw_probability_up"] = torch.sigmoid(torch.tensor(test_raw)).numpy()
+    prediction_frame["probability_up"] = test_probability
+    prediction_frame.to_csv(output / "test_predictions.csv", index=False)
+    metrics = classification_metrics(data.y_test, test_probability)
+    (output / "metrics.json").write_text(json.dumps(metrics, indent=2))
+    print(json.dumps(metrics, indent=2))
+
+    torch.save(
+        {
+            "state_dict": model.state_dict(),
+            "feature_names": data.feature_names,
+            "timeframe_names": data.timeframe_names,
+            "target_timeframe": config["data"]["target_timeframe"],
+        },
+        output / "best_model.pt",
+    )
+
+    if config.get("evaluation", {}).get("unlock_final_holdout", False):
+        holdout_raw = raw_predictions(model, holdout_loader, device)
+        holdout_probability = calibrator.predict_proba(holdout_raw.reshape(-1, 1))[:, 1]
+        holdout_frame = data.meta_holdout.copy()
+        holdout_frame["probability_up"] = holdout_probability
+        holdout_frame.to_csv(output / "final_holdout_predictions.csv", index=False)
+        holdout_metrics = classification_metrics(data.y_holdout, holdout_probability)
+        (output / "final_holdout_metrics.json").write_text(json.dumps(holdout_metrics, indent=2))
+        print("FINAL HOLDOUT")
+        print(json.dumps(holdout_metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+
+==================================================
+FILE: src/train_multitimeframe_models.py
+==================================================
+import argparse, copy, json, random
+from pathlib import Path
+import joblib, numpy as np, pandas as pd, torch, yaml
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import log_loss, roc_auc_score
+from sklearn.preprocessing import StandardScaler
+from torch import nn
+from torch.utils.data import DataLoader, Dataset
+from src.data.multitimeframe import prepare_multitimeframe_data
+from src.metrics import classification_metrics
+from src.models.multitimeframe import MultiTimeframeModel
+
+DIRECT = ["open_prev_close_log","high_prev_close_log","low_prev_close_log","close_return_1","body_log",
+          "open_to_high_log","open_to_low_log","range_log","upper_wick_fraction","lower_wick_fraction",
+          "body_fraction","close_location","open_location","bullish_bar","volume_change_1"]
+
+class DS(Dataset):
+    def __init__(self,t,c,y): self.t=torch.tensor(t,dtype=torch.float32); self.c=torch.tensor(c,dtype=torch.float32); self.y=torch.tensor(y,dtype=torch.float32)
+    def __len__(self): return len(self.y)
+    def __getitem__(self,i): return self.t[i],self.c[i],self.y[i]
+
+def predict(model,loader,device):
+    model.eval(); values=[]
+    with torch.no_grad():
+        for t,c,_ in loader: values.append(model(t.to(device),c.to(device)).cpu().numpy())
+    return np.concatenate(values)
+
+def save(meta,y,scores,calibrator,path):
+    probability=calibrator.predict_proba(scores.reshape(-1,1))[:,1]
+    frame=meta.copy(); frame["probability_up"]=probability; frame["predicted_direction"]=(probability>=.5).astype(int); frame.to_csv(path,index=False)
+    return classification_metrics(y,probability)
+
+def logistic(config,data,output):
+    Xtr=data.context_train.reshape(len(data.context_train),-1); Xv=data.context_validation.reshape(len(data.context_validation),-1)
+    Xte=data.context_test.reshape(len(data.context_test),-1); scaler=StandardScaler().fit(Xtr)
+    Xtr,Xv,Xte=scaler.transform(Xtr),scaler.transform(Xv),scaler.transform(Xte)
+    rows=[]
+    for C in config["model"].get("c_values",[.0001,.001,.01,.1,1.0]):
+        m=LogisticRegression(C=C,solver="liblinear",max_iter=4000).fit(Xtr,data.y_train.astype(int)); p=m.predict_proba(Xv)[:,1]
+        rows.append({"C":C,"roc_auc":roc_auc_score(data.y_validation,p),"log_loss":log_loss(data.y_validation,p)})
+    table=pd.DataFrame(rows).sort_values(["roc_auc","log_loss"],ascending=[False,True]); table.to_csv(output/"c_tuning_results.csv",index=False)
+    C=float(table.iloc[0].C); model=LogisticRegression(C=C,solver="liblinear",max_iter=4000).fit(np.r_[Xtr,Xv],np.r_[data.y_train,data.y_validation].astype(int))
+    probability=model.predict_proba(Xte)[:,1]; frame=data.meta_test.copy(); frame["probability_up"]=probability; frame.to_csv(output/"test_predictions.csv",index=False)
+    metrics=classification_metrics(data.y_test,probability); metrics["best_C"]=C; json.dump(metrics,open(output/"metrics.json","w"),indent=2); joblib.dump({"scaler":scaler,"model":model},output/"model.joblib"); print(json.dumps(metrics,indent=2))
+
+def neural(config,data,output):
+    seed=int(config["project"].get("seed",42)); random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    device=torch.device("cuda" if torch.cuda.is_available() else "cpu"); indices=[data.feature_names.index(n) for n in DIRECT]
+    mc=config["model"]; model=MultiTimeframeModel(mc["type"],len(data.feature_names),len(data.timeframe_names),indices,mc.get("projection_size",16),mc.get("hidden_size",32),mc.get("context_hidden",128),mc.get("fusion_hidden",32),mc.get("dropout",.3)).to(device)
+    print(f"Model={mc['type']}; parameters={sum(p.numel() for p in model.parameters()):,}; device={device}")
+    bs=config["training"].get("batch_size",128); tr=DataLoader(DS(data.target_train,data.context_train,data.y_train),bs,shuffle=True); va=DataLoader(DS(data.target_validation,data.context_validation,data.y_validation),bs); te=DataLoader(DS(data.target_test,data.context_test,data.y_test),bs)
+    lossfn=nn.BCEWithLogitsLoss(); opt=torch.optim.AdamW(model.parameters(),lr=config["training"].get("learning_rate",1e-4),weight_decay=config["training"].get("weight_decay",1e-3)); best=None; bestloss=1e9; stale=0
+    for epoch in range(1,config["training"].get("epochs",100)+1):
+        model.train(); tl=[]
+        for t,c,y in tr: opt.zero_grad(); loss=lossfn(model(t.to(device),c.to(device)),y.to(device)); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),1); opt.step(); tl.append(loss.item())
+        model.eval(); vl=[]
+        with torch.no_grad():
+            for t,c,y in va: vl.append(lossfn(model(t.to(device),c.to(device)),y.to(device)).item())
+        v=float(np.mean(vl)); print(f"Epoch {epoch:03d} train={np.mean(tl):.6f} validation={v:.6f}")
+        if v<bestloss-1e-6: bestloss=v; best=copy.deepcopy(model.state_dict()); stale=0
+        else:
+            stale+=1
+            if stale>=config["training"].get("patience",15): print("Early stopping"); break
+    model.load_state_dict(best); vr=predict(model,va,device); cal=LogisticRegression(C=1e6,max_iter=1000).fit(vr.reshape(-1,1),data.y_validation.astype(int)); scores=predict(model,te,device); metrics=save(data.meta_test,data.y_test,scores,cal,output/"test_predictions.csv"); json.dump(metrics,open(output/"metrics.json","w"),indent=2); torch.save(model.state_dict(),output/"best_model.pt"); print(json.dumps(metrics,indent=2))
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument("--config",required=True); args=ap.parse_args(); config=yaml.safe_load(Path(args.config).read_text()); output=Path(config["project"]["output_dir"]); output.mkdir(parents=True,exist_ok=True); data=prepare_multitimeframe_data(config,output)
+    logistic(config,data,output) if config["model"]["type"]=="logistic" else neural(config,data,output)
+if __name__=="__main__": main()
+
+
+==================================================
+FILE: src/__init__.py
+==================================================
+
+
+==================================================
+FILE: tests/test_features.py
+==================================================
+import numpy as np
+import pandas as pd
+from src.data.preprocess import add_pattern_features, get_feature_names
+
+
+def bars(n=240):
+    rng = np.random.default_rng(7)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, .01, n)))
+    open_ = close * np.exp(rng.normal(0, .003, n))
+    high = np.maximum(open_, close) * np.exp(abs(rng.normal(.002, .001, n)))
+    low = np.minimum(open_, close) / np.exp(abs(rng.normal(.002, .001, n)))
+    return pd.DataFrame({"symbol":"TEST", "timestamp":pd.date_range('2020-01-01', periods=n, freq='B', tz='UTC'),
+                         "open":open_, "high":high, "low":low, "close":close,
+                         "volume":rng.integers(100000, 2000000, n)})
+
+
+def test_feature_set_is_large_and_finite():
+    names = get_feature_names(True)
+    valid = add_pattern_features(bars(), True)[names].dropna()
+    assert len(names) >= 80
+    assert len(valid) > 0
+    assert np.isfinite(valid.to_numpy()).all()
+
+
+def test_fraction_features_are_bounded():
+    frame = add_pattern_features(bars(), False).dropna()
+    for name in ['upper_wick_fraction','lower_wick_fraction','body_fraction','close_location']:
+        assert frame[name].between(-1e-7, 1 + 1e-7).all()
+
+
+==================================================
+FILE: tests/test_metrics.py
+==================================================
+from src.metrics import classification_metrics
+
+
+def test_perfect_classification_metrics():
+    metrics = classification_metrics([0, 1, 0, 1], [0.1, 0.9, 0.2, 0.8])
+    assert metrics["accuracy"] == 1.0
+    assert metrics["f1"] == 1.0
+    assert metrics["roc_auc"] == 1.0
+
+
+==================================================
+FILE: tests/test_models.py
+==================================================
+import torch
+
+from src.models.fnn import FeedForwardNetwork
+from src.models.lstm import LSTMNetwork
+
+
+def test_flattened_fnn_output_shape():
+    model = FeedForwardNetwork(100, 96, [32, 16], 0.1, "flatten_sequence")
+    assert model(torch.zeros(8, 100, 96)).shape == (8,)
+
+
+def test_summary_fnn_uses_96_inputs():
+    model = FeedForwardNetwork(100, 96, [64, 32], 0.3, "latest_summary")
+    assert model.network[0].in_features == 96
+    assert model(torch.zeros(8, 100, 96)).shape == (8,)
+
+
+def test_lstm_output_shape_and_projection():
+    model = LSTMNetwork(96, 32, 1, 0.3, projection_size=24)
+    assert model.input_projection[0].in_features == 96
+    assert model.input_projection[0].out_features == 24
+    assert model(torch.zeros(8, 100, 96)).shape == (8,)
+
+
+==================================================
+FILE: tests/test_preprocess.py
+==================================================
+import numpy as np
+import pandas as pd
+
+from src.data.preprocess import assign_chronological_splits, scale_from_training_only
+
+
+def test_splits_are_chronological():
+    metadata = pd.DataFrame({"target_date": pd.date_range("2020-01-01", periods=20)})
+    result = assign_chronological_splits(metadata, 0.70, 0.15)
+    train_max = result.loc[result["split"] == "train", "target_date"].max()
+    validation_min = result.loc[result["split"] == "validation", "target_date"].min()
+    validation_max = result.loc[result["split"] == "validation", "target_date"].max()
+    test_min = result.loc[result["split"] == "test", "target_date"].min()
+    assert train_max < validation_min
+    assert validation_max < test_min
+
+
+def test_scaler_is_fit_only_on_training_data():
+    X = np.zeros((6, 2, 1), dtype=np.float32)
+    X[:3] = 1.0
+    X[3:] = 1000.0
+    metadata = pd.DataFrame({"split": ["train"] * 3 + ["test"] * 3})
+    transformed, scaler = scale_from_training_only(X, metadata)
+    assert np.isclose(scaler.mean_[0], 1.0)
+    assert transformed[3:].mean() > 100.0
+

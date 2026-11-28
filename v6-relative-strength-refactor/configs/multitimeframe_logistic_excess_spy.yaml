@@ -1,0 +1,33 @@
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_logistic_excess_spy
+data:
+  target_timeframe: 1day
+  target_window: 100
+  target_mode: excess_spy
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  final_holdout_start: "2026-01-02"
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: "2005-01-01"
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: "2016-01-01"
+      path: data/raw/1day.csv
+model:
+  type: logistic
+  c_values:
+    - 0.0001
+    - 0.001
+    - 0.01
+    - 0.1
+    - 1.0
+training: {}
+evaluation:
+  unlock_final_holdout: false

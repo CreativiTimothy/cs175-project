@@ -1,5 +1,5 @@
 # Stock Direction AI
-# Model: Features are (OHLC / previous_close - 1.0) + volume
+# Model: Features are (OHLC / previous_close - 1.0)
 
 COMPSCI 175, Group 1
 

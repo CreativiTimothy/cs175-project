@@ -1,0 +1,37 @@
+project:
+  seed: 42
+  output_dir: outputs/multitimeframe_gru_excess_spy_seed42
+data:
+  target_timeframe: 1day
+  target_window: 100
+  target_mode: excess_spy
+  include_volume: true
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  final_holdout_start: "2026-01-02"
+  timeframes:
+    1week:
+      alpaca_timeframe: 1Week
+      duration: 1week
+      download_start: "2005-01-01"
+      path: data/raw/1week.csv
+    1day:
+      alpaca_timeframe: 1Day
+      duration: 1day
+      download_start: "2016-01-01"
+      path: data/raw/1day.csv
+model:
+  type: gru
+  projection_size: 16
+  hidden_size: 24
+  context_hidden: 32
+  fusion_hidden: 24
+  dropout: 0.50
+training:
+  batch_size: 256
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.05
+  patience: 15
+evaluation:
+  unlock_final_holdout: false
