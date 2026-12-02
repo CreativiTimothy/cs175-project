@@ -1,0 +1,290 @@
+{
+ "articles": 303343,
+ "first_article": "2026-04-29 02:31:18+00:00",
+ "last_article": "2026-12-02 07:02:54+00:00",
+ "large": {
+  "rows": 74351,
+  "dates": 149,
+  "share_with_news": 0.4922193380048688,
+  "with_vs_without_news": {
+   "with_news": {
+    "rows": 36597,
+    "mean_return": 5.126950102942785e-05,
+    "up_rate": 0.4976910650730133,
+    "beat_rate": 0.4872530400753021,
+    "mean_abs_return": 0.021660646440915525
+   },
+   "without_news": {
+    "rows": 37754,
+    "mean_return": -0.0005811787505600511,
+    "up_rate": 0.4960798919200897,
+    "beat_rate": 0.4838692545890808,
+    "mean_abs_return": 0.023802567704101347
+   }
+  },
+  "by_sentiment_bucket": [
+   {
+    "bucket": "very negative",
+    "rows": 772,
+    "mean_return": -0.001936272384786589,
+    "up_rate": 0.45077720284461975,
+    "beat_rate": 0.46113988757133484
+   },
+   {
+    "bucket": "negative",
+    "rows": 3400,
+    "mean_return": 0.0005970610156197661,
+    "up_rate": 0.49794116616249084,
+    "beat_rate": 0.4844117760658264
+   },
+   {
+    "bucket": "neutral",
+    "rows": 7188,
+    "mean_return": -0.00021880825508264966,
+    "up_rate": 0.5018085837364197,
+    "beat_rate": 0.48928770422935486
+   },
+   {
+    "bucket": "positive",
+    "rows": 14983,
+    "mean_return": 0.00033502191042856,
+    "up_rate": 0.49976640939712524,
+    "beat_rate": 0.4912901222705841
+   },
+   {
+    "bucket": "very positive",
+    "rows": 10254,
+    "mean_return": -0.00020535740094548615,
+    "up_rate": 0.4952213764190674,
+    "beat_rate": 0.482835978269577
+   }
+  ],
+  "ic_sentiment_vs_return": {
+   "ic_mean": -0.0020971844431004953,
+   "ic_std": 0.07086439654677039,
+   "ic_t_stat": -0.3612448533906889,
+   "ic_positive_share": 0.48322147651006714,
+   "ic_periods": 149
+  },
+  "ic_sentiment_vs_excess": {
+   "ic_mean": -0.0020971844431004953,
+   "ic_std": 0.07086439654677039,
+   "ic_t_stat": -0.3612448533906889,
+   "ic_positive_share": 0.48322147651006714,
+   "ic_periods": 149
+  },
+  "ic_news_count_vs_abs_return": {
+   "ic_mean": -0.053355650960688554,
+   "ic_std": 0.061182795613673915,
+   "ic_t_stat": -10.644965048307824,
+   "ic_positive_share": 0.2080536912751678,
+   "ic_periods": 149
+  },
+  "model_comparison": {
+   "train_dates": "2026-04-29 00:00:00 .. 2026-08-14 00:00:00",
+   "test_dates": "2026-09-04 00:00:00 .. 2026-11-30 00:00:00",
+   "test_rows": 29441,
+   "without_news": {
+    "auc_up": 0.5412633699672756,
+    "auc_beat": 0.5188220547317519,
+    "ic_q50": 0.08136718717138251
+   },
+   "with_news": {
+    "auc_up": 0.5259175390808747,
+    "auc_beat": 0.505497281341982,
+    "ic_q50": 0.08633056996415434
+   },
+   "news_feature_importance_share": 0.0011577670582162297
+  }
+ },
+ "penny": {
+  "rows": 44700,
+  "dates": 149,
+  "share_with_news": 0.17093959731543623,
+  "with_vs_without_news": {
+   "with_news": {
+    "rows": 7641,
+    "mean_return": -0.010265973615134493,
+    "up_rate": 0.42023295164108276,
+    "beat_rate": 0.4253369867801666,
+    "mean_abs_return": 0.05408659136099863
+   },
+   "without_news": {
+    "rows": 37059,
+    "mean_return": -0.009034151136374638,
+    "up_rate": 0.4147980213165283,
+    "beat_rate": 0.4243233799934387,
+    "mean_abs_return": 0.05176839660799698
+   }
+  },
+  "by_sentiment_bucket": [
+   {
+    "bucket": "very negative",
+    "rows": 218,
+    "mean_return": -0.009176100117681224,
+    "up_rate": 0.44495412707328796,
+    "beat_rate": 0.41743120551109314
+   },
+   {
+    "bucket": "negative",
+    "rows": 760,
+    "mean_return": -0.014535833056141933,
+    "up_rate": 0.4289473593235016,
+    "beat_rate": 0.43421053886413574
+   },
+   {
+    "bucket": "neutral",
+    "rows": 2070,
+    "mean_return": -0.005893595907163515,
+    "up_rate": 0.4352656900882721,
+    "beat_rate": 0.43719807267189026
+   },
+   {
+    "bucket": "positive",
+    "rows": 2246,
+    "mean_return": -0.008940943206552634,
+    "up_rate": 0.40071237087249756,
+    "beat_rate": 0.41852182149887085
+   },
+   {
+    "bucket": "very positive",
+    "rows": 2347,
+    "mean_return": -0.014108896239955086,
+    "up_rate": 0.4205368459224701,
+    "beat_rate": 0.41925862431526184
+   }
+  ],
+  "ic_sentiment_vs_return": {
+   "ic_mean": -0.014259562414415753,
+   "ic_std": 0.17775543010155598,
+   "ic_t_stat": -0.979211389312535,
+   "ic_positive_share": 0.42953020134228187,
+   "ic_periods": 149
+  },
+  "ic_sentiment_vs_excess": {
+   "ic_mean": -0.014259562414415753,
+   "ic_std": 0.17775543010155598,
+   "ic_t_stat": -0.979211389312535,
+   "ic_positive_share": 0.42953020134228187,
+   "ic_periods": 149
+  },
+  "ic_news_count_vs_abs_return": {
+   "ic_mean": 0.01821226670517311,
+   "ic_std": 0.06466675318278288,
+   "ic_t_stat": 3.437764159844338,
+   "ic_positive_share": 0.6577181208053692,
+   "ic_periods": 149
+  },
+  "model_comparison": {
+   "train_dates": "2026-04-29 00:00:00 .. 2026-08-14 00:00:00",
+   "test_dates": "2026-09-04 00:00:00 .. 2026-11-30 00:00:00",
+   "test_rows": 17700,
+   "without_news": {
+    "auc_up": 0.5530482388472795,
+    "auc_beat": 0.5184415265977662,
+    "ic_q50": 0.12092058261558838
+   },
+   "with_news": {
+    "auc_up": 0.5488238566766717,
+    "auc_beat": 0.5119984598965068,
+    "ic_q50": 0.12143257841114412
+   },
+   "news_feature_importance_share": 0.0004937918018289678
+  }
+ },
+ "legacy100": {
+  "rows": 14751,
+  "dates": 149,
+  "share_with_news": 0.5865365059995933,
+  "with_vs_without_news": {
+   "with_news": {
+    "rows": 8652,
+    "mean_return": 0.00042007911912316854,
+    "up_rate": 0.5031206607818604,
+    "beat_rate": 0.48948219418525696,
+    "mean_abs_return": 0.017976784122977544
+   },
+   "without_news": {
+    "rows": 6099,
+    "mean_return": 0.0003448869224811916,
+    "up_rate": 0.507952094078064,
+    "beat_rate": 0.486637145280838,
+    "mean_abs_return": 0.015125285255985645
+   }
+  },
+  "by_sentiment_bucket": [
+   {
+    "bucket": "very negative",
+    "rows": 141,
+    "mean_return": -0.0013932717254422195,
+    "up_rate": 0.4680851101875305,
+    "beat_rate": 0.4680851101875305
+   },
+   {
+    "bucket": "negative",
+    "rows": 755,
+    "mean_return": -7.008676746356046e-05,
+    "up_rate": 0.4900662302970886,
+    "beat_rate": 0.4715231657028198
+   },
+   {
+    "bucket": "neutral",
+    "rows": 1386,
+    "mean_return": 0.0003221027857821611,
+    "up_rate": 0.5115439891815186,
+    "beat_rate": 0.49711400270462036
+   },
+   {
+    "bucket": "positive",
+    "rows": 4238,
+    "mean_return": 0.0003865363582383367,
+    "up_rate": 0.5014157891273499,
+    "beat_rate": 0.4903256297111511
+   },
+   {
+    "bucket": "very positive",
+    "rows": 2132,
+    "mean_return": 0.0008439567608198167,
+    "up_rate": 0.5079737305641174,
+    "beat_rate": 0.49061912298202515
+   }
+  ],
+  "ic_sentiment_vs_return": {
+   "ic_mean": 0.005096720488950166,
+   "ic_std": 0.13488887136286704,
+   "ic_t_stat": 0.4612196801532889,
+   "ic_positive_share": 0.5369127516778524,
+   "ic_periods": 149
+  },
+  "ic_sentiment_vs_excess": {
+   "ic_mean": 0.005096720488950166,
+   "ic_std": 0.13488887136286704,
+   "ic_t_stat": 0.4612196801532889,
+   "ic_positive_share": 0.5369127516778524,
+   "ic_periods": 149
+  },
+  "ic_news_count_vs_abs_return": {
+   "ic_mean": 0.08014188876169041,
+   "ic_std": 0.10287286576377806,
+   "ic_t_stat": 9.509372710252286,
+   "ic_positive_share": 0.7919463087248322,
+   "ic_periods": 149
+  },
+  "model_comparison": {
+   "train_dates": "2026-04-29 00:00:00 .. 2026-08-14 00:00:00",
+   "test_dates": "2026-09-04 00:00:00 .. 2026-11-30 00:00:00",
+   "test_rows": 5841,
+   "without_news": {
+    "auc_up": 0.5113125148168549,
+    "auc_beat": 0.5033554000511398,
+    "ic_q50": 0.037957607024839676
+   },
+   "with_news": {
+    "auc_up": 0.511180027805858,
+    "auc_beat": 0.5044329705852685,
+    "ic_q50": 0.03641742726207046
+   },
+   "news_feature_importance_share": 0.010708503578419095
+  }
+ }
+}

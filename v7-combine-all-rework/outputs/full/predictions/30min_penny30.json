@@ -1,0 +1,12 @@
+{
+ "timeframe": "30min",
+ "universe": "penny30",
+ "as_of": "2026-12-01 15:30:00",
+ "models": [
+  "logistic",
+  "lgbm",
+  "fnn"
+ ],
+ "instructions": "Uses the 30-minute bar starting 2026-12-01 15:30 ET. Buy at the next bar's open, sell at its close. Free-plan data is 15 minutes delayed, so treat intraday picks as a demonstration.",
+ "created": "2026-12-02 03:49:28.257983-05:00"
+}

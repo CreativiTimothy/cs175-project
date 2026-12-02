@@ -1,0 +1,169 @@
+{
+ "articles": 66079,
+ "first_article": "2026-10-15 00:01:38+00:00",
+ "last_article": "2026-12-02 05:02:06+00:00",
+ "large": {
+  "rows": 1920,
+  "dates": 32,
+  "share_with_news": 0.7041666666666667,
+  "with_vs_without_news": {
+   "with_news": {
+    "rows": 1352,
+    "mean_return": -0.003984406387265845,
+    "up_rate": 0.46967455744743347,
+    "beat_rate": 0.49038460850715637,
+    "mean_abs_return": 0.03227346192553445
+   },
+   "without_news": {
+    "rows": 568,
+    "mean_return": -0.0070119055050432665,
+    "up_rate": 0.4911971688270569,
+    "beat_rate": 0.48943662643432617,
+    "mean_abs_return": 0.04494734133261117
+   }
+  },
+  "by_sentiment_bucket": [
+   {
+    "bucket": "very negative",
+    "rows": 23,
+    "mean_return": -0.007405769785164692,
+    "up_rate": 0.30434781312942505,
+    "beat_rate": 0.47826087474823
+   },
+   {
+    "bucket": "negative",
+    "rows": 140,
+    "mean_return": -0.006317858054301583,
+    "up_rate": 0.47857141494750977,
+    "beat_rate": 0.5
+   },
+   {
+    "bucket": "neutral",
+    "rows": 207,
+    "mean_return": -0.003302667089664456,
+    "up_rate": 0.5362318754196167,
+    "beat_rate": 0.5072463750839233
+   },
+   {
+    "bucket": "positive",
+    "rows": 641,
+    "mean_return": -0.005382235759282885,
+    "up_rate": 0.4461778402328491,
+    "beat_rate": 0.4711388349533081
+   },
+   {
+    "bucket": "very positive",
+    "rows": 341,
+    "mean_return": -0.0005818750547259296,
+    "up_rate": 0.4809384047985077,
+    "beat_rate": 0.5131964683532715
+   }
+  ],
+  "ic_sentiment_vs_return": {
+   "ic_mean": -0.0001437005051001701,
+   "ic_std": 0.16018887807876034,
+   "ic_t_stat": -0.0050745895887380045,
+   "ic_positive_share": 0.5,
+   "ic_periods": 32
+  },
+  "ic_sentiment_vs_excess": {
+   "ic_mean": -0.0001437005051001701,
+   "ic_std": 0.16018887807876034,
+   "ic_t_stat": -0.0050745895887380045,
+   "ic_positive_share": 0.5,
+   "ic_periods": 32
+  },
+  "ic_news_count_vs_abs_return": {
+   "ic_mean": -0.22597412606974293,
+   "ic_std": 0.10850907849910238,
+   "ic_t_stat": -11.780605945736852,
+   "ic_positive_share": 0.03125,
+   "ic_periods": 32
+  },
+  "model_comparison": {
+   "note": "not enough news-period dates for a model comparison"
+  }
+ },
+ "penny": {
+  "rows": 1280,
+  "dates": 32,
+  "share_with_news": 0.26796875,
+  "with_vs_without_news": {
+   "with_news": {
+    "rows": 343,
+    "mean_return": -0.008811020987003626,
+    "up_rate": 0.41107872128486633,
+    "beat_rate": 0.4256559908390045,
+    "mean_abs_return": 0.048144705032768416
+   },
+   "without_news": {
+    "rows": 937,
+    "mean_return": -0.009030146780033381,
+    "up_rate": 0.409818559885025,
+    "beat_rate": 0.42689433693885803,
+    "mean_abs_return": 0.056452453345027374
+   }
+  },
+  "by_sentiment_bucket": [
+   {
+    "bucket": "very negative",
+    "rows": 7,
+    "mean_return": 0.002093909906062328,
+    "up_rate": 0.5714285969734192,
+    "beat_rate": 0.5714285969734192
+   },
+   {
+    "bucket": "negative",
+    "rows": 37,
+    "mean_return": -0.008439700288475268,
+    "up_rate": 0.4054054021835327,
+    "beat_rate": 0.4864864945411682
+   },
+   {
+    "bucket": "neutral",
+    "rows": 90,
+    "mean_return": -0.01049243908234219,
+    "up_rate": 0.35555556416511536,
+    "beat_rate": 0.3444444537162781
+   },
+   {
+    "bucket": "positive",
+    "rows": 116,
+    "mean_return": -0.00981351062758959,
+    "up_rate": 0.4051724076271057,
+    "beat_rate": 0.42241379618644714
+   },
+   {
+    "bucket": "very positive",
+    "rows": 93,
+    "mean_return": -0.006901955989246297,
+    "up_rate": 0.46236559748649597,
+    "beat_rate": 0.47311827540397644
+   }
+  ],
+  "ic_sentiment_vs_return": {
+   "ic_mean": 0.03992224060667453,
+   "ic_std": 0.3904681681630539,
+   "ic_t_stat": 0.5783680075319709,
+   "ic_positive_share": 0.53125,
+   "ic_periods": 32
+  },
+  "ic_sentiment_vs_excess": {
+   "ic_mean": 0.03992224060667453,
+   "ic_std": 0.3904681681630539,
+   "ic_t_stat": 0.5783680075319709,
+   "ic_positive_share": 0.53125,
+   "ic_periods": 32
+  },
+  "ic_news_count_vs_abs_return": {
+   "ic_mean": -0.017109698306673617,
+   "ic_std": 0.12574061996236358,
+   "ic_t_stat": -0.769735902388658,
+   "ic_positive_share": 0.5,
+   "ic_periods": 32
+  },
+  "model_comparison": {
+   "note": "not enough news-period dates for a model comparison"
+  }
+ }
+}

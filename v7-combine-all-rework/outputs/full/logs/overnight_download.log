@@ -1,0 +1,17 @@
+Downloading asset list ...
+  33,611 assets, 6,401 look like ordinary stocks
+Updating raw daily bars from 2026-11-21 ...
+Computing universe membership ...
+  large       1,259 distinct symbols,    500 per day on average
+  mid         3,020 distinct symbols,   1000 per day on average
+  small       4,726 distinct symbols,   1487 per day on average
+  penny       2,678 distinct symbols,    268 per day on average
+  penny_scan  3,052 distinct symbols,    308 per day on average
+  scan_all    6,057 distinct symbols,    512 per day on average
+  legacy100     100 distinct symbols,     98 per day on average
+  large30       196 distinct symbols,     50 per day on average
+  penny30     1,405 distinct symbols,     50 per day on average
+Refreshing adjusted daily bars for 4,857 current members ...
+Refreshing adjusted daily bars for 764 current members ...
+Download finished in 7.4 minutes (1,143 API requests).
+Done in 7.4 minutes.

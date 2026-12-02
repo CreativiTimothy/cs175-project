@@ -1,0 +1,10 @@
+.env
+data/
+outputs/
+models/
+legacy_v5/
+.idea/
+.claude/
+.pytest_cache/
+**/__pycache__/
+*.pdf

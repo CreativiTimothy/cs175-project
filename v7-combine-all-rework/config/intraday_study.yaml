@@ -1,0 +1,56 @@
+# Intraday bar-size study: the same 30-minute experiment repeated with every
+# bar size that divides the 390-minute trading day.
+#
+# It shares data and outputs with the full run (run_name: full), so the
+# results show up next to the others in the report and the dashboard. It is
+# kept out of default.yaml because it is slow and needs the 1-minute archive:
+#
+#   python -m stockai download --only-minutes --config config/intraday_study.yaml
+#   python -m stockai build    --config config/intraday_study.yaml --timeframe 5min
+#   python -m stockai evaluate --config config/intraday_study.yaml --timeframe 5min --models logistic,lgbm,momentum,reversal,random
+#
+# Every trade is: decide at the end of a bar, buy the next bar's open, sell
+# that bar's close. Nothing is held overnight, so the last bar of each day has
+# no trade; periods_per_year = 252 x (bars per day - 1).
+# Free-plan data is 15 minutes delayed, so live use needs a paid data plan.
+
+extends: default.yaml
+run_name: full
+
+timeframes:
+  5min:
+    bars: 5min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 19404     # 252 x 77
+  15min:
+    bars: 15min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 6300      # 252 x 25
+  65min:
+    bars: 65min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 1260      # 252 x 5
+  78min:
+    bars: 78min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 1008      # 252 x 4
+  130min:
+    bars: 130min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 504       # 252 x 2
+  195min:
+    bars: 195min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 252       # 252 x 1 (buy at 12:45, sell at the close)

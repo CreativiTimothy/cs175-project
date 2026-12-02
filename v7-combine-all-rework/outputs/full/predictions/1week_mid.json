@@ -1,0 +1,12 @@
+{
+ "timeframe": "1week",
+ "universe": "mid",
+ "as_of": "2026-11-27 00:00:00",
+ "models": [
+  "logistic",
+  "lgbm",
+  "fnn"
+ ],
+ "instructions": "Uses the week ending Fri 2026-11-27. Buy at the next Monday open, sell at that Friday's close.",
+ "created": "2026-12-02 09:16:41.813329-05:00"
+}

@@ -1,0 +1,12 @@
+{
+ "timeframe": "1day",
+ "universe": "penny",
+ "as_of": "2026-12-01 00:00:00",
+ "models": [
+  "logistic",
+  "lgbm",
+  "fnn"
+ ],
+ "instructions": "Uses the close of Tue 2026-12-01. Trained to buy at that close and sell at the next close (in practice: run just before 16:00 ET, or use these picks for the next session).",
+ "created": "2026-12-02 01:28:25.412937-05:00"
+}

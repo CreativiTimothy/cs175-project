@@ -1,0 +1,1250 @@
+=== build 1day mid 02:37
+[1day/mid] 2,998 symbols, building features ...
+  saved 1day_mid.parquet: 2,574,771 rows, 80 features, up rate 0.507, beat-SPY rate 0.491
+Done in 0.6 minutes.
+exit 0
+=== build 1day small 02:38
+[1day/small] 4,714 symbols, building features ...
+  saved 1day_small.parquet: 3,847,488 rows, 80 features, up rate 0.485, beat-SPY rate 0.483
+Done in 0.7 minutes.
+exit 0
+=== build 1day penny_scan 02:38
+[1day/penny_scan] 3,013 symbols, building features ...
+  saved 1day_penny_scan.parquet: 822,275 rows, 80 features, up rate 0.438, beat-SPY rate 0.445
+Done in 0.3 minutes.
+exit 0
+=== build 1day scan_all 02:39
+[1day/scan_all] 6,054 symbols, building features ...
+  saved 1day_scan_all.parquet: 1,359,858 rows, 80 features, up rate 0.454, beat-SPY rate 0.457
+Done in 0.6 minutes.
+exit 0
+=== build 1day_open penny_scan 02:39
+[1day_open/penny_scan] 3,013 symbols, building features ...
+  saved 1day_open_penny_scan.parquet: 822,275 rows, 80 features, up rate 0.426, beat-SPY rate 0.438
+Done in 0.3 minutes.
+exit 0
+=== build 1week mid 02:40
+[1week/mid] 2,998 symbols, building features ...
+  saved 1week_mid.parquet: 533,947 rows, 76 features, up rate 0.517, beat-SPY rate 0.485
+Done in 0.2 minutes.
+exit 0
+=== build 1week small 02:40
+[1week/small] 4,714 symbols, building features ...
+  saved 1week_small.parquet: 797,758 rows, 76 features, up rate 0.499, beat-SPY rate 0.470
+Done in 0.2 minutes.
+exit 0
+=== build 1week penny_scan 02:40
+[1week/penny_scan] 3,013 symbols, building features ...
+  saved 1week_penny_scan.parquet: 165,665 rows, 76 features, up rate 0.418, beat-SPY rate 0.409
+Done in 0.1 minutes.
+exit 0
+=== build 1week scan_all 02:40
+[1week/scan_all] 6,054 symbols, building features ...
+  saved 1week_scan_all.parquet: 273,988 rows, 76 features, up rate 0.439, beat-SPY rate 0.427
+Done in 0.2 minutes.
+exit 0
+=== build 1month large 02:40
+[1month/large] 1,223 symbols, building features ...
+  saved 1month_large.parquet: 56,492 rows, 73 features, up rate 0.539, beat-SPY rate 0.478
+Done in 0.1 minutes.
+exit 0
+=== build 1month mid 02:40
+[1month/mid] 2,937 symbols, building features ...
+  saved 1month_mid.parquet: 112,966 rows, 73 features, up rate 0.521, beat-SPY rate 0.464
+Done in 0.1 minutes.
+exit 0
+=== build 1month small 02:40
+[1month/small] 4,688 symbols, building features ...
+  saved 1month_small.parquet: 169,323 rows, 73 features, up rate 0.505, beat-SPY rate 0.447
+Done in 0.1 minutes.
+exit 0
+=== build 1month penny 02:41
+[1month/penny] 2,624 symbols, building features ...
+  saved 1month_penny.parquet: 31,823 rows, 73 features, up rate 0.413, beat-SPY rate 0.386
+Done in 0.1 minutes.
+exit 0
+=== evaluate 1day penny_scan 02:41
+[1day/penny_scan] 822,275 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 61,162 / test 40,805 rows, 0s, AUC(up) 0.568
+    logistic  fold 2020: train 99,891 / test 76,762 rows, 1s, AUC(up) 0.558
+    logistic  fold 2021: train 166,681 / test 44,048 rows, 1s, AUC(up) 0.553
+    logistic  fold 2022: train 213,951 / test 98,591 rows, 1s, AUC(up) 0.539
+    logistic  fold 2023: train 267,144 / test 97,237 rows, 2s, AUC(up) 0.546
+    logistic  fold 2024: train 359,031 / test 116,871 rows, 2s, AUC(up) 0.546
+    logistic  fold 2025: train 448,310 / test 139,154 rows, 5s, AUC(up) 0.560
+    lgbm      fold 2019: train 61,162 / test 40,805 rows, 5s, AUC(up) 0.575
+    lgbm      fold 2020: train 99,891 / test 76,762 rows, 7s, AUC(up) 0.557
+    lgbm      fold 2021: train 166,681 / test 44,048 rows, 16s, AUC(up) 0.580
+    lgbm      fold 2022: train 213,951 / test 98,591 rows, 16s, AUC(up) 0.546
+    lgbm      fold 2023: train 267,144 / test 97,237 rows, 13s, AUC(up) 0.550
+    lgbm      fold 2024: train 359,031 / test 116,871 rows, 25s, AUC(up) 0.551
+    lgbm      fold 2025: train 448,310 / test 139,154 rows, 34s, AUC(up) 0.552
+    fnn       fold 2019: train 61,162 / test 40,805 rows, 11s, AUC(up) 0.576
+    fnn       fold 2020: train 99,891 / test 76,762 rows, 23s, AUC(up) 0.559
+    fnn       fold 2021: train 166,681 / test 44,048 rows, 26s, AUC(up) 0.568
+    fnn       fold 2022: train 213,951 / test 98,591 rows, 53s, AUC(up) 0.552
+    fnn       fold 2023: train 267,144 / test 97,237 rows, 27s, AUC(up) 0.557
+    fnn       fold 2024: train 359,031 / test 116,871 rows, 42s, AUC(up) 0.556
+    fnn       fold 2025: train 448,310 / test 139,154 rows, 60s, AUC(up) 0.560
+    gru       fold 2019: train 61,162 / test 40,805 rows, 19s, AUC(up) 0.575
+    gru       fold 2020: train 99,891 / test 76,762 rows, 76s, AUC(up) 0.557
+    gru       fold 2021: train 166,681 / test 44,048 rows, 100s, AUC(up) 0.568
+    gru       fold 2022: train 213,951 / test 98,591 rows, 78s, AUC(up) 0.552
+    gru       fold 2023: train 267,144 / test 97,237 rows, 67s, AUC(up) 0.557
+    gru       fold 2024: train 359,031 / test 116,871 rows, 133s, AUC(up) 0.552
+    gru       fold 2025: train 448,310 / test 139,154 rows, 118s, AUC(up) 0.566
+    momentum  fold 2019: train 61,162 / test 40,805 rows, 0s
+    momentum  fold 2020: train 99,891 / test 76,762 rows, 0s
+    momentum  fold 2021: train 166,681 / test 44,048 rows, 0s
+    momentum  fold 2022: train 213,951 / test 98,591 rows, 0s
+    momentum  fold 2023: train 267,144 / test 97,237 rows, 0s
+    momentum  fold 2024: train 359,031 / test 116,871 rows, 0s
+    momentum  fold 2025: train 448,310 / test 139,154 rows, 0s
+    reversal  fold 2019: train 61,162 / test 40,805 rows, 0s
+    reversal  fold 2020: train 99,891 / test 76,762 rows, 0s
+    reversal  fold 2021: train 166,681 / test 44,048 rows, 0s
+    reversal  fold 2022: train 213,951 / test 98,591 rows, 0s
+    reversal  fold 2023: train 267,144 / test 97,237 rows, 0s
+    reversal  fold 2024: train 359,031 / test 116,871 rows, 0s
+    reversal  fold 2025: train 448,310 / test 139,154 rows, 0s
+    random    fold 2019: train 61,162 / test 40,805 rows, 0s
+    random    fold 2020: train 99,891 / test 76,762 rows, 0s
+    random    fold 2021: train 166,681 / test 44,048 rows, 0s
+    random    fold 2022: train 213,951 / test 98,591 rows, 0s
+    random    fold 2023: train 267,144 / test 97,237 rows, 0s
+    random    fold 2024: train 359,031 / test 116,871 rows, 0s
+    random    fold 2025: train 448,310 / test 139,154 rows, 0s
+  Results for 1day/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5580    0.5571   0.5493     0.5559   0.1158    0.1267    0.7747
+    lgbm   0.5602    0.5571   0.5537     0.5585   0.1406    0.1327    0.7609
+     fnn   0.5612    0.5571   0.5580     0.5617   0.1394    0.1344    0.7603
+     gru   0.5619    0.5571   0.5587     0.5623   0.1399    0.1361    0.7780
+momentum      NaN       NaN   0.4928     0.4922      NaN   -0.0255       NaN
+reversal      NaN       NaN   0.5315     0.5321      NaN    0.0682       NaN
+  random      NaN       NaN   0.4995     0.4999      NaN   -0.0003       NaN
+ensemble   0.5636    0.5571   0.5609     0.5643   0.1444    0.1417    0.7763
+Evaluation finished in 17.0 minutes.
+Done in 17.0 minutes.
+exit 0
+=== evaluate 1day_open penny_scan 02:58
+[1day_open/penny_scan] 822,275 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 61,162 / test 40,805 rows, 0s, AUC(up) 0.548
+    logistic  fold 2020: train 99,891 / test 76,762 rows, 1s, AUC(up) 0.533
+    logistic  fold 2021: train 166,681 / test 44,048 rows, 1s, AUC(up) 0.526
+    logistic  fold 2022: train 213,951 / test 98,591 rows, 1s, AUC(up) 0.515
+    logistic  fold 2023: train 267,144 / test 97,237 rows, 2s, AUC(up) 0.526
+    logistic  fold 2024: train 359,031 / test 116,871 rows, 2s, AUC(up) 0.523
+    logistic  fold 2025: train 448,310 / test 139,154 rows, 6s, AUC(up) 0.539
+    lgbm      fold 2019: train 61,162 / test 40,805 rows, 5s, AUC(up) 0.544
+    lgbm      fold 2020: train 99,891 / test 76,762 rows, 7s, AUC(up) 0.522
+    lgbm      fold 2021: train 166,681 / test 44,048 rows, 9s, AUC(up) 0.539
+    lgbm      fold 2022: train 213,951 / test 98,591 rows, 10s, AUC(up) 0.526
+    lgbm      fold 2023: train 267,144 / test 97,237 rows, 11s, AUC(up) 0.525
+    lgbm      fold 2024: train 359,031 / test 116,871 rows, 18s, AUC(up) 0.515
+    lgbm      fold 2025: train 448,310 / test 139,154 rows, 21s, AUC(up) 0.520
+    fnn       fold 2019: train 61,162 / test 40,805 rows, 9s, AUC(up) 0.546
+    fnn       fold 2020: train 99,891 / test 76,762 rows, 16s, AUC(up) 0.522
+    fnn       fold 2021: train 166,681 / test 44,048 rows, 17s, AUC(up) 0.534
+    fnn       fold 2022: train 213,951 / test 98,591 rows, 39s, AUC(up) 0.534
+    fnn       fold 2023: train 267,144 / test 97,237 rows, 19s, AUC(up) 0.529
+    fnn       fold 2024: train 359,031 / test 116,871 rows, 28s, AUC(up) 0.527
+    fnn       fold 2025: train 448,310 / test 139,154 rows, 41s, AUC(up) 0.533
+    gru       fold 2019: train 61,162 / test 40,805 rows, 19s, AUC(up) 0.549
+    gru       fold 2020: train 99,891 / test 76,762 rows, 34s, AUC(up) 0.537
+    gru       fold 2021: train 166,681 / test 44,048 rows, 28s, AUC(up) 0.539
+    gru       fold 2022: train 213,951 / test 98,591 rows, 62s, AUC(up) 0.532
+    gru       fold 2023: train 267,144 / test 97,237 rows, 45s, AUC(up) 0.530
+    gru       fold 2024: train 359,031 / test 116,871 rows, 74s, AUC(up) 0.532
+    gru       fold 2025: train 448,310 / test 139,154 rows, 91s, AUC(up) 0.549
+    momentum  fold 2019: train 61,162 / test 40,805 rows, 0s
+    momentum  fold 2020: train 99,891 / test 76,762 rows, 0s
+    momentum  fold 2021: train 166,681 / test 44,048 rows, 0s
+    momentum  fold 2022: train 213,951 / test 98,591 rows, 0s
+    momentum  fold 2023: train 267,144 / test 97,237 rows, 0s
+    momentum  fold 2024: train 359,031 / test 116,871 rows, 0s
+    momentum  fold 2025: train 448,310 / test 139,154 rows, 0s
+    reversal  fold 2019: train 61,162 / test 40,805 rows, 0s
+    reversal  fold 2020: train 99,891 / test 76,762 rows, 0s
+    reversal  fold 2021: train 166,681 / test 44,048 rows, 0s
+    reversal  fold 2022: train 213,951 / test 98,591 rows, 0s
+    reversal  fold 2023: train 267,144 / test 97,237 rows, 0s
+    reversal  fold 2024: train 359,031 / test 116,871 rows, 0s
+    reversal  fold 2025: train 448,310 / test 139,154 rows, 0s
+    random    fold 2019: train 61,162 / test 40,805 rows, 0s
+    random    fold 2020: train 99,891 / test 76,762 rows, 0s
+    random    fold 2021: train 166,681 / test 44,048 rows, 0s
+    random    fold 2022: train 213,951 / test 98,591 rows, 0s
+    random    fold 2023: train 267,144 / test 97,237 rows, 0s
+    random    fold 2024: train 359,031 / test 116,871 rows, 0s
+    random    fold 2025: train 448,310 / test 139,154 rows, 0s
+  Results for 1day_open/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5691    0.5715   0.5291     0.5300   0.0872    0.0812    0.7783
+    lgbm   0.5672    0.5715   0.5241     0.5289   0.0918    0.0800    0.7708
+     fnn   0.5666    0.5715   0.5310     0.5338   0.0928    0.0849    0.7688
+     gru   0.5675    0.5715   0.5370     0.5369   0.1002    0.0937    0.7850
+momentum      NaN       NaN   0.5053     0.5050      NaN    0.0038       NaN
+reversal      NaN       NaN   0.5118     0.5122      NaN    0.0323       NaN
+  random      NaN       NaN   0.4997     0.4995      NaN   -0.0002       NaN
+ensemble   0.5683    0.5715   0.5354     0.5361   0.0992    0.0928    0.7818
+Evaluation finished in 11.2 minutes.
+Done in 11.2 minutes.
+exit 0
+=== evaluate 1week penny_scan 03:09
+[1week/penny_scan] 165,665 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 11,969 / test 8,042 rows, 0s, AUC(up) 0.530
+    logistic  fold 2020: train 19,475 / test 15,251 rows, 0s, AUC(up) 0.517
+    logistic  fold 2021: train 32,753 / test 8,530 rows, 0s, AUC(up) 0.473
+    logistic  fold 2022: train 42,257 / test 20,032 rows, 0s, AUC(up) 0.526
+    logistic  fold 2023: train 52,042 / test 19,819 rows, 0s, AUC(up) 0.522
+    logistic  fold 2024: train 70,740 / test 23,437 rows, 0s, AUC(up) 0.551
+    logistic  fold 2025: train 88,589 / test 28,524 rows, 1s, AUC(up) 0.547
+    lgbm      fold 2019: train 11,969 / test 8,042 rows, 1s, AUC(up) 0.512
+    lgbm      fold 2020: train 19,475 / test 15,251 rows, 2s, AUC(up) 0.522
+    lgbm      fold 2021: train 32,753 / test 8,530 rows, 5s, AUC(up) 0.549
+    lgbm      fold 2022: train 42,257 / test 20,032 rows, 3s, AUC(up) 0.548
+    lgbm      fold 2023: train 52,042 / test 19,819 rows, 3s, AUC(up) 0.520
+    lgbm      fold 2024: train 70,740 / test 23,437 rows, 5s, AUC(up) 0.540
+    lgbm      fold 2025: train 88,589 / test 28,524 rows, 5s, AUC(up) 0.575
+    fnn       fold 2019: train 11,969 / test 8,042 rows, 3s, AUC(up) 0.520
+    fnn       fold 2020: train 19,475 / test 15,251 rows, 2s, AUC(up) 0.542
+    fnn       fold 2021: train 32,753 / test 8,530 rows, 4s, AUC(up) 0.467
+    fnn       fold 2022: train 42,257 / test 20,032 rows, 7s, AUC(up) 0.544
+    fnn       fold 2023: train 52,042 / test 19,819 rows, 4s, AUC(up) 0.532
+    fnn       fold 2024: train 70,740 / test 23,437 rows, 5s, AUC(up) 0.544
+    fnn       fold 2025: train 88,589 / test 28,524 rows, 6s, AUC(up) 0.552
+    gru       fold 2019: train 11,969 / test 8,042 rows, 2s, AUC(up) 0.520
+    gru       fold 2020: train 19,475 / test 15,251 rows, 5s, AUC(up) 0.547
+    gru       fold 2021: train 32,753 / test 8,530 rows, 6s, AUC(up) 0.511
+    gru       fold 2022: train 42,257 / test 20,032 rows, 14s, AUC(up) 0.544
+    gru       fold 2023: train 52,042 / test 19,819 rows, 9s, AUC(up) 0.534
+    gru       fold 2024: train 70,740 / test 23,437 rows, 12s, AUC(up) 0.544
+    gru       fold 2025: train 88,589 / test 28,524 rows, 16s, AUC(up) 0.555
+    momentum  fold 2019: train 11,969 / test 8,042 rows, 0s
+    momentum  fold 2020: train 19,475 / test 15,251 rows, 0s
+    momentum  fold 2021: train 32,753 / test 8,530 rows, 0s
+    momentum  fold 2022: train 42,257 / test 20,032 rows, 0s
+    momentum  fold 2023: train 52,042 / test 19,819 rows, 0s
+    momentum  fold 2024: train 70,740 / test 23,437 rows, 0s
+    momentum  fold 2025: train 88,589 / test 28,524 rows, 0s
+    reversal  fold 2019: train 11,969 / test 8,042 rows, 0s
+    reversal  fold 2020: train 19,475 / test 15,251 rows, 0s
+    reversal  fold 2021: train 32,753 / test 8,530 rows, 0s
+    reversal  fold 2022: train 42,257 / test 20,032 rows, 0s
+    reversal  fold 2023: train 52,042 / test 19,819 rows, 0s
+    reversal  fold 2024: train 70,740 / test 23,437 rows, 0s
+    reversal  fold 2025: train 88,589 / test 28,524 rows, 0s
+    random    fold 2019: train 11,969 / test 8,042 rows, 0s
+    random    fold 2020: train 19,475 / test 15,251 rows, 0s
+    random    fold 2021: train 32,753 / test 8,530 rows, 0s
+    random    fold 2022: train 42,257 / test 20,032 rows, 0s
+    random    fold 2023: train 52,042 / test 19,819 rows, 0s
+    random    fold 2024: train 70,740 / test 23,437 rows, 0s
+    random    fold 2025: train 88,589 / test 28,524 rows, 0s
+  Results for 1week/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5577    0.5720   0.5189     0.5295   0.1011    0.0978    0.7631
+    lgbm   0.5800    0.5720   0.5356     0.5391   0.1164    0.0977    0.7591
+     fnn   0.5635    0.5720   0.5305     0.5243   0.0844    0.0905    0.7604
+     gru   0.5657    0.5720   0.5366     0.5333   0.0837    0.0941    0.7776
+momentum      NaN       NaN   0.5045     0.5044      NaN    0.0104       NaN
+reversal      NaN       NaN   0.5167     0.5183      NaN    0.0475       NaN
+  random      NaN       NaN   0.5003     0.5002      NaN    0.0019       NaN
+ensemble   0.5692    0.5720   0.5317     0.5367   0.1108    0.1069    0.7726
+Evaluation finished in 2.3 minutes.
+Done in 2.3 minutes.
+exit 0
+=== evaluate 1day scan_all 03:11
+[1day/scan_all] 1,359,858 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 109,104 / test 69,310 rows, 1s, AUC(up) 0.558
+    logistic  fold 2020: train 179,908 / test 146,251 rows, 1s, AUC(up) 0.543
+    logistic  fold 2021: train 299,757 / test 120,483 rows, 2s, AUC(up) 0.533
+    logistic  fold 2022: train 413,818 / test 169,442 rows, 3s, AUC(up) 0.534
+    logistic  fold 2023: train 532,947 / test 139,782 rows, 7s, AUC(up) 0.540
+    logistic  fold 2024: train 677,518 / test 167,996 rows, 8s, AUC(up) 0.541
+    logistic  fold 2025: train 804,130 / test 206,249 rows, 7s, AUC(up) 0.560
+    lgbm      fold 2019: train 109,104 / test 69,310 rows, 7s, AUC(up) 0.565
+    lgbm      fold 2020: train 179,908 / test 146,251 rows, 11s, AUC(up) 0.536
+    lgbm      fold 2021: train 299,757 / test 120,483 rows, 17s, AUC(up) 0.534
+    lgbm      fold 2022: train 413,818 / test 169,442 rows, 22s, AUC(up) 0.538
+    lgbm      fold 2023: train 532,947 / test 139,782 rows, 16s, AUC(up) 0.542
+    lgbm      fold 2024: train 677,518 / test 167,996 rows, 39s, AUC(up) 0.548
+    lgbm      fold 2025: train 804,130 / test 206,249 rows, 48s, AUC(up) 0.545
+    fnn       fold 2019: train 109,104 / test 69,310 rows, 11s, AUC(up) 0.561
+    fnn       fold 2020: train 179,908 / test 146,251 rows, 16s, AUC(up) 0.548
+    fnn       fold 2021: train 299,757 / test 120,483 rows, 27s, AUC(up) 0.559
+    fnn       fold 2022: train 413,818 / test 169,442 rows, 42s, AUC(up) 0.537
+    fnn       fold 2023: train 532,947 / test 139,782 rows, 38s, AUC(up) 0.548
+    fnn       fold 2024: train 677,518 / test 167,996 rows, 69s, AUC(up) 0.531
+    fnn       fold 2025: train 804,130 / test 206,249 rows, 59s, AUC(up) 0.562
+    gru       fold 2019: train 109,104 / test 69,310 rows, 22s, AUC(up) 0.563
+    gru       fold 2020: train 179,908 / test 146,251 rows, 38s, AUC(up) 0.537
+    gru       fold 2021: train 299,757 / test 120,483 rows, 50s, AUC(up) 0.550
+    gru       fold 2022: train 413,818 / test 169,442 rows, 117s, AUC(up) 0.544
+    gru       fold 2023: train 532,947 / test 139,782 rows, 86s, AUC(up) 0.551
+    gru       fold 2024: train 677,518 / test 167,996 rows, 164s, AUC(up) 0.538
+    gru       fold 2025: train 804,130 / test 206,249 rows, 130s, AUC(up) 0.560
+    momentum  fold 2019: train 109,104 / test 69,310 rows, 0s
+    momentum  fold 2020: train 179,908 / test 146,251 rows, 0s
+    momentum  fold 2021: train 299,757 / test 120,483 rows, 0s
+    momentum  fold 2022: train 413,818 / test 169,442 rows, 0s
+    momentum  fold 2023: train 532,947 / test 139,782 rows, 0s
+    momentum  fold 2024: train 677,518 / test 167,996 rows, 0s
+    momentum  fold 2025: train 804,130 / test 206,249 rows, 0s
+    reversal  fold 2019: train 109,104 / test 69,310 rows, 0s
+    reversal  fold 2020: train 179,908 / test 146,251 rows, 0s
+    reversal  fold 2021: train 299,757 / test 120,483 rows, 0s
+    reversal  fold 2022: train 413,818 / test 169,442 rows, 0s
+    reversal  fold 2023: train 532,947 / test 139,782 rows, 0s
+    reversal  fold 2024: train 677,518 / test 167,996 rows, 0s
+    reversal  fold 2025: train 804,130 / test 206,249 rows, 0s
+    random    fold 2019: train 109,104 / test 69,310 rows, 0s
+    random    fold 2020: train 179,908 / test 146,251 rows, 0s
+    random    fold 2021: train 299,757 / test 120,483 rows, 0s
+    random    fold 2022: train 413,818 / test 169,442 rows, 0s
+    random    fold 2023: train 532,947 / test 139,782 rows, 0s
+    random    fold 2024: train 677,518 / test 167,996 rows, 0s
+    random    fold 2025: train 804,130 / test 206,249 rows, 0s
+  Results for 1day/scan_all:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5423    0.5431   0.5399     0.5432   0.0853    0.1002    0.7726
+    lgbm   0.5430    0.5431   0.5411     0.5486   0.1106    0.1032    0.7512
+     fnn   0.5431    0.5431   0.5461     0.5487   0.1098    0.1070    0.7614
+     gru   0.5446    0.5431   0.5466     0.5487   0.1128    0.1109    0.7650
+momentum      NaN       NaN   0.4978     0.4970      NaN   -0.0125       NaN
+reversal      NaN       NaN   0.5218     0.5227      NaN    0.0420       NaN
+  random      NaN       NaN   0.5001     0.5004      NaN   -0.0005       NaN
+ensemble   0.5448    0.5431   0.5481     0.5511   0.1142    0.1132    0.7705
+Evaluation finished in 19.2 minutes.
+Done in 19.2 minutes.
+exit 0
+=== evaluate 1week scan_all 03:30
+[1week/scan_all] 273,988 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 21,453 / test 13,763 rows, 0s, AUC(up) 0.546
+    logistic  fold 2020: train 35,289 / test 29,459 rows, 0s, AUC(up) 0.531
+    logistic  fold 2021: train 59,348 / test 22,961 rows, 0s, AUC(up) 0.497
+    logistic  fold 2022: train 81,610 / test 35,110 rows, 1s, AUC(up) 0.530
+    logistic  fold 2023: train 104,136 / test 28,408 rows, 1s, AUC(up) 0.533
+    logistic  fold 2024: train 134,590 / test 33,493 rows, 1s, AUC(up) 0.540
+    logistic  fold 2025: train 159,735 / test 41,910 rows, 1s, AUC(up) 0.544
+    lgbm      fold 2019: train 21,453 / test 13,763 rows, 2s, AUC(up) 0.524
+    lgbm      fold 2020: train 35,289 / test 29,459 rows, 3s, AUC(up) 0.506
+    lgbm      fold 2021: train 59,348 / test 22,961 rows, 3s, AUC(up) 0.489
+    lgbm      fold 2022: train 81,610 / test 35,110 rows, 4s, AUC(up) 0.559
+    lgbm      fold 2023: train 104,136 / test 28,408 rows, 5s, AUC(up) 0.533
+    lgbm      fold 2024: train 134,590 / test 33,493 rows, 7s, AUC(up) 0.570
+    lgbm      fold 2025: train 159,735 / test 41,910 rows, 8s, AUC(up) 0.568
+    fnn       fold 2019: train 21,453 / test 13,763 rows, 4s, AUC(up) 0.533
+    fnn       fold 2020: train 35,289 / test 29,459 rows, 3s, AUC(up) 0.532
+    fnn       fold 2021: train 59,348 / test 22,961 rows, 4s, AUC(up) 0.530
+    fnn       fold 2022: train 81,610 / test 35,110 rows, 10s, AUC(up) 0.568
+    fnn       fold 2023: train 104,136 / test 28,408 rows, 7s, AUC(up) 0.544
+    fnn       fold 2024: train 134,590 / test 33,493 rows, 9s, AUC(up) 0.540
+    fnn       fold 2025: train 159,735 / test 41,910 rows, 11s, AUC(up) 0.558
+    gru       fold 2019: train 21,453 / test 13,763 rows, 4s, AUC(up) 0.534
+    gru       fold 2020: train 35,289 / test 29,459 rows, 8s, AUC(up) 0.541
+    gru       fold 2021: train 59,348 / test 22,961 rows, 14s, AUC(up) 0.513
+    gru       fold 2022: train 81,610 / test 35,110 rows, 18s, AUC(up) 0.558
+    gru       fold 2023: train 104,136 / test 28,408 rows, 18s, AUC(up) 0.540
+    gru       fold 2024: train 134,590 / test 33,493 rows, 22s, AUC(up) 0.540
+    gru       fold 2025: train 159,735 / test 41,910 rows, 27s, AUC(up) 0.555
+    momentum  fold 2019: train 21,453 / test 13,763 rows, 0s
+    momentum  fold 2020: train 35,289 / test 29,459 rows, 0s
+    momentum  fold 2021: train 59,348 / test 22,961 rows, 0s
+    momentum  fold 2022: train 81,610 / test 35,110 rows, 0s
+    momentum  fold 2023: train 104,136 / test 28,408 rows, 0s
+    momentum  fold 2024: train 134,590 / test 33,493 rows, 0s
+    momentum  fold 2025: train 159,735 / test 41,910 rows, 0s
+    reversal  fold 2019: train 21,453 / test 13,763 rows, 0s
+    reversal  fold 2020: train 35,289 / test 29,459 rows, 0s
+    reversal  fold 2021: train 59,348 / test 22,961 rows, 0s
+    reversal  fold 2022: train 81,610 / test 35,110 rows, 0s
+    reversal  fold 2023: train 104,136 / test 28,408 rows, 0s
+    reversal  fold 2024: train 134,590 / test 33,493 rows, 0s
+    reversal  fold 2025: train 159,735 / test 41,910 rows, 0s
+    random    fold 2019: train 21,453 / test 13,763 rows, 0s
+    random    fold 2020: train 35,289 / test 29,459 rows, 0s
+    random    fold 2021: train 59,348 / test 22,961 rows, 0s
+    random    fold 2022: train 81,610 / test 35,110 rows, 0s
+    random    fold 2023: train 104,136 / test 28,408 rows, 0s
+    random    fold 2024: train 134,590 / test 33,493 rows, 0s
+    random    fold 2025: train 159,735 / test 41,910 rows, 0s
+  Results for 1week/scan_all:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5457    0.5547   0.5206     0.5271   0.0928    0.0946    0.7578
+    lgbm   0.5563    0.5547   0.5315     0.5349   0.1101    0.0969    0.7529
+     fnn   0.5520    0.5547   0.5411     0.5354   0.0922    0.0942    0.7587
+     gru   0.5513    0.5547   0.5383     0.5336   0.0968    0.0937    0.7641
+momentum      NaN       NaN   0.5080     0.5059      NaN    0.0116       NaN
+reversal      NaN       NaN   0.5130     0.5151      NaN    0.0359       NaN
+  random      NaN       NaN   0.5005     0.5005      NaN    0.0014       NaN
+ensemble   0.5525    0.5547   0.5341     0.5361   0.1078    0.1022    0.7683
+Evaluation finished in 3.6 minutes.
+Done in 3.6 minutes.
+exit 0
+=== evaluate 1day mid 03:34
+[1day/mid] 2,574,771 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 523,991 / test 251,942 rows, 4s, AUC(up) 0.539
+    logistic  fold 2020: train 750,947 / test 252,964 rows, 5s, AUC(up) 0.506
+    logistic  fold 2021: train 978,902 / test 251,950 rows, 11s, AUC(up) 0.512
+    logistic  fold 2022: train 1,204,858 / test 250,962 rows, 15s, AUC(up) 0.524
+    logistic  fold 2023: train 1,430,816 / test 249,999 rows, 16s, AUC(up) 0.501
+    logistic  fold 2024: train 1,655,795 / test 252,000 rows, 12s, AUC(up) 0.518
+    logistic  fold 2025: train 1,882,795 / test 249,979 rows, 17s, AUC(up) 0.519
+    lgbm      fold 2019: train 523,991 / test 251,942 rows, 14s, AUC(up) 0.519
+    lgbm      fold 2020: train 750,947 / test 252,964 rows, 21s, AUC(up) 0.492
+    lgbm      fold 2021: train 978,902 / test 251,950 rows, 36s, AUC(up) 0.506
+    lgbm      fold 2022: train 1,204,858 / test 250,962 rows, 35s, AUC(up) 0.522
+    lgbm      fold 2023: train 1,430,816 / test 249,999 rows, 34s, AUC(up) 0.491
+    lgbm      fold 2024: train 1,655,795 / test 252,000 rows, 46s, AUC(up) 0.511
+    lgbm      fold 2025: train 1,882,795 / test 249,979 rows, 51s, AUC(up) 0.493
+    fnn       fold 2019: train 523,991 / test 251,942 rows, 40s, AUC(up) 0.535
+    fnn       fold 2020: train 750,947 / test 252,964 rows, 53s, AUC(up) 0.487
+    fnn       fold 2021: train 978,902 / test 251,950 rows, 68s, AUC(up) 0.490
+    fnn       fold 2022: train 1,204,858 / test 250,962 rows, 83s, AUC(up) 0.528
+    fnn       fold 2023: train 1,430,816 / test 249,999 rows, 115s, AUC(up) 0.505
+    fnn       fold 2024: train 1,655,795 / test 252,000 rows, 114s, AUC(up) 0.511
+    fnn       fold 2025: train 1,882,795 / test 249,979 rows, 130s, AUC(up) 0.533
+    gru       fold 2019: train 523,991 / test 251,942 rows, 133s, AUC(up) 0.543
+    gru       fold 2020: train 750,947 / test 252,964 rows, 125s, AUC(up) 0.483
+    gru       fold 2021: train 978,902 / test 251,950 rows, 132s, AUC(up) 0.487
+    gru       fold 2022: train 1,204,858 / test 250,962 rows, 132s, AUC(up) 0.526
+    gru       fold 2023: train 1,430,816 / test 249,999 rows, 134s, AUC(up) 0.504
+    gru       fold 2024: train 1,655,795 / test 252,000 rows, 134s, AUC(up) 0.520
+    gru       fold 2025: train 1,882,795 / test 249,979 rows, 138s, AUC(up) 0.524
+    momentum  fold 2019: train 523,991 / test 251,942 rows, 0s
+    momentum  fold 2020: train 750,947 / test 252,964 rows, 0s
+    momentum  fold 2021: train 978,902 / test 251,950 rows, 0s
+    momentum  fold 2022: train 1,204,858 / test 250,962 rows, 0s
+    momentum  fold 2023: train 1,430,816 / test 249,999 rows, 0s
+    momentum  fold 2024: train 1,655,795 / test 252,000 rows, 0s
+    momentum  fold 2025: train 1,882,795 / test 249,979 rows, 0s
+    reversal  fold 2019: train 523,991 / test 251,942 rows, 0s
+    reversal  fold 2020: train 750,947 / test 252,964 rows, 0s
+    reversal  fold 2021: train 978,902 / test 251,950 rows, 0s
+    reversal  fold 2022: train 1,204,858 / test 250,962 rows, 0s
+    reversal  fold 2023: train 1,430,816 / test 249,999 rows, 0s
+    reversal  fold 2024: train 1,655,795 / test 252,000 rows, 0s
+    reversal  fold 2025: train 1,882,795 / test 249,979 rows, 0s
+    random    fold 2019: train 523,991 / test 251,942 rows, 0s
+    random    fold 2020: train 750,947 / test 252,964 rows, 0s
+    random    fold 2021: train 978,902 / test 251,950 rows, 0s
+    random    fold 2022: train 1,204,858 / test 250,962 rows, 0s
+    random    fold 2023: train 1,430,816 / test 249,999 rows, 0s
+    random    fold 2024: train 1,655,795 / test 252,000 rows, 0s
+    random    fold 2025: train 1,882,795 / test 249,979 rows, 0s
+  Results for 1day/mid:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5061    0.5070   0.5090     0.5098   0.0039    0.0169    0.7728
+    lgbm   0.4977    0.5070   0.4995     0.5057   0.0009    0.0093    0.7677
+     fnn   0.5057    0.5070   0.5068     0.5108   0.0129    0.0137    0.7335
+     gru   0.5057    0.5070   0.5074     0.5098   0.0136    0.0146    0.7353
+momentum      NaN       NaN   0.5001     0.4987      NaN   -0.0042       NaN
+reversal      NaN       NaN   0.5054     0.5050      NaN    0.0107       NaN
+  random      NaN       NaN   0.4999     0.4999      NaN   -0.0003       NaN
+ensemble   0.5063    0.5070   0.5075     0.5110   0.0137    0.0171    0.7734
+Evaluation finished in 33.3 minutes.
+Done in 33.3 minutes.
+exit 0
+=== evaluate 1week mid 04:07
+[1week/mid] 533,947 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 105,995 / test 51,987 rows, 1s, AUC(up) 0.559
+    logistic  fold 2020: train 152,990 / test 52,990 rows, 1s, AUC(up) 0.476
+    logistic  fold 2021: train 200,977 / test 51,993 rows, 2s, AUC(up) 0.510
+    logistic  fold 2022: train 247,967 / test 51,989 rows, 2s, AUC(up) 0.563
+    logistic  fold 2023: train 294,959 / test 52,000 rows, 3s, AUC(up) 0.528
+    logistic  fold 2024: train 340,953 / test 52,000 rows, 3s, AUC(up) 0.518
+    logistic  fold 2025: train 387,953 / test 51,995 rows, 3s, AUC(up) 0.532
+    lgbm      fold 2019: train 105,995 / test 51,987 rows, 5s, AUC(up) 0.507
+    lgbm      fold 2020: train 152,990 / test 52,990 rows, 9s, AUC(up) 0.558
+    lgbm      fold 2021: train 200,977 / test 51,993 rows, 7s, AUC(up) 0.466
+    lgbm      fold 2022: train 247,967 / test 51,989 rows, 9s, AUC(up) 0.565
+    lgbm      fold 2023: train 294,959 / test 52,000 rows, 11s, AUC(up) 0.539
+    lgbm      fold 2024: train 340,953 / test 52,000 rows, 11s, AUC(up) 0.420
+    lgbm      fold 2025: train 387,953 / test 51,995 rows, 11s, AUC(up) 0.539
+    fnn       fold 2019: train 105,995 / test 51,987 rows, 11s, AUC(up) 0.521
+    fnn       fold 2020: train 152,990 / test 52,990 rows, 10s, AUC(up) 0.501
+    fnn       fold 2021: train 200,977 / test 51,993 rows, 13s, AUC(up) 0.448
+    fnn       fold 2022: train 247,967 / test 51,989 rows, 17s, AUC(up) 0.530
+    fnn       fold 2023: train 294,959 / test 52,000 rows, 20s, AUC(up) 0.527
+    fnn       fold 2024: train 340,953 / test 52,000 rows, 22s, AUC(up) 0.517
+    fnn       fold 2025: train 387,953 / test 51,995 rows, 30s, AUC(up) 0.521
+    gru       fold 2019: train 105,995 / test 51,987 rows, 19s, AUC(up) 0.543
+    gru       fold 2020: train 152,990 / test 52,990 rows, 26s, AUC(up) 0.504
+    gru       fold 2021: train 200,977 / test 51,993 rows, 33s, AUC(up) 0.462
+    gru       fold 2022: train 247,967 / test 51,989 rows, 40s, AUC(up) 0.524
+    gru       fold 2023: train 294,959 / test 52,000 rows, 47s, AUC(up) 0.538
+    gru       fold 2024: train 340,953 / test 52,000 rows, 53s, AUC(up) 0.520
+    gru       fold 2025: train 387,953 / test 51,995 rows, 76s, AUC(up) 0.524
+    momentum  fold 2019: train 105,995 / test 51,987 rows, 0s
+    momentum  fold 2020: train 152,990 / test 52,990 rows, 0s
+    momentum  fold 2021: train 200,977 / test 51,993 rows, 0s
+    momentum  fold 2022: train 247,967 / test 51,989 rows, 0s
+    momentum  fold 2023: train 294,959 / test 52,000 rows, 0s
+    momentum  fold 2024: train 340,953 / test 52,000 rows, 0s
+    momentum  fold 2025: train 387,953 / test 51,995 rows, 0s
+    reversal  fold 2019: train 105,995 / test 51,987 rows, 0s
+    reversal  fold 2020: train 152,990 / test 52,990 rows, 0s
+    reversal  fold 2021: train 200,977 / test 51,993 rows, 0s
+    reversal  fold 2022: train 247,967 / test 51,989 rows, 0s
+    reversal  fold 2023: train 294,959 / test 52,000 rows, 0s
+    reversal  fold 2024: train 340,953 / test 52,000 rows, 0s
+    reversal  fold 2025: train 387,953 / test 51,995 rows, 0s
+    random    fold 2019: train 105,995 / test 51,987 rows, 0s
+    random    fold 2020: train 152,990 / test 52,990 rows, 0s
+    random    fold 2021: train 200,977 / test 51,993 rows, 0s
+    random    fold 2022: train 247,967 / test 51,989 rows, 0s
+    random    fold 2023: train 294,959 / test 52,000 rows, 0s
+    random    fold 2024: train 340,953 / test 52,000 rows, 0s
+    random    fold 2025: train 387,953 / test 51,995 rows, 0s
+  Results for 1week/mid:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5062    0.5227   0.5122     0.5164   0.0162    0.0185    0.7348
+    lgbm   0.5124    0.5227   0.5209     0.5159   0.0253    0.0239    0.7523
+     fnn   0.5135    0.5227   0.5138     0.5139   0.0244    0.0240    0.7606
+     gru   0.5112    0.5227   0.5129     0.5125   0.0200    0.0163    0.7580
+momentum      NaN       NaN   0.4999     0.4960      NaN   -0.0104       NaN
+reversal      NaN       NaN   0.5033     0.5072      NaN    0.0179       NaN
+  random      NaN       NaN   0.4991     0.4988      NaN   -0.0016       NaN
+ensemble   0.5128    0.5227   0.5170     0.5175   0.0258    0.0241    0.7741
+Evaluation finished in 8.7 minutes.
+Done in 8.8 minutes.
+exit 0
+=== evaluate 1day small 04:16
+[1day/small] 3,847,488 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 775,088 / test 377,906 rows, 5s, AUC(up) 0.537
+    logistic  fold 2020: train 1,115,512 / test 375,896 rows, 6s, AUC(up) 0.530
+    logistic  fold 2021: train 1,453,891 / test 377,911 rows, 13s, AUC(up) 0.525
+    logistic  fold 2022: train 1,792,832 / test 376,310 rows, 13s, AUC(up) 0.527
+    logistic  fold 2023: train 2,131,750 / test 374,979 rows, 12s, AUC(up) 0.516
+    logistic  fold 2024: train 2,469,080 / test 377,983 rows, 11s, AUC(up) 0.512
+    logistic  fold 2025: train 2,809,568 / test 374,998 rows, 12s, AUC(up) 0.520
+    lgbm      fold 2019: train 775,088 / test 377,906 rows, 22s, AUC(up) 0.533
+    lgbm      fold 2020: train 1,115,512 / test 375,896 rows, 41s, AUC(up) 0.539
+    lgbm      fold 2021: train 1,453,891 / test 377,911 rows, 66s, AUC(up) 0.491
+    lgbm      fold 2022: train 1,792,832 / test 376,310 rows, 45s, AUC(up) 0.511
+    lgbm      fold 2023: train 2,131,750 / test 374,979 rows, 54s, AUC(up) 0.523
+    lgbm      fold 2024: train 2,469,080 / test 377,983 rows, 65s, AUC(up) 0.501
+    lgbm      fold 2025: train 2,809,568 / test 374,998 rows, 89s, AUC(up) 0.527
+    fnn       fold 2019: train 775,088 / test 377,906 rows, 60s, AUC(up) 0.541
+    fnn       fold 2020: train 1,115,512 / test 375,896 rows, 80s, AUC(up) 0.499
+    fnn       fold 2021: train 1,453,891 / test 377,911 rows, 103s, AUC(up) 0.513
+    fnn       fold 2022: train 1,792,832 / test 376,310 rows, 127s, AUC(up) 0.537
+    fnn       fold 2023: train 2,131,750 / test 374,979 rows, 148s, AUC(up) 0.522
+    fnn       fold 2024: train 2,469,080 / test 377,983 rows, 172s, AUC(up) 0.514
+    fnn       fold 2025: train 2,809,568 / test 374,998 rows, 194s, AUC(up) 0.513
+    gru       fold 2019: train 775,088 / test 377,906 rows, 135s, AUC(up) 0.535
+    gru       fold 2020: train 1,115,512 / test 375,896 rows, 136s, AUC(up) 0.533
+    gru       fold 2021: train 1,453,891 / test 377,911 rows, 138s, AUC(up) 0.511
+    gru       fold 2022: train 1,792,832 / test 376,310 rows, 138s, AUC(up) 0.534
+    gru       fold 2023: train 2,131,750 / test 374,979 rows, 140s, AUC(up) 0.531
+    gru       fold 2024: train 2,469,080 / test 377,983 rows, 139s, AUC(up) 0.527
+    gru       fold 2025: train 2,809,568 / test 374,998 rows, 141s, AUC(up) 0.533
+    momentum  fold 2019: train 775,088 / test 377,906 rows, 0s
+    momentum  fold 2020: train 1,115,512 / test 375,896 rows, 0s
+    momentum  fold 2021: train 1,453,891 / test 377,911 rows, 0s
+    momentum  fold 2022: train 1,792,832 / test 376,310 rows, 0s
+    momentum  fold 2023: train 2,131,750 / test 374,979 rows, 0s
+    momentum  fold 2024: train 2,469,080 / test 377,983 rows, 0s
+    momentum  fold 2025: train 2,809,568 / test 374,998 rows, 0s
+    reversal  fold 2019: train 775,088 / test 377,906 rows, 0s
+    reversal  fold 2020: train 1,115,512 / test 375,896 rows, 0s
+    reversal  fold 2021: train 1,453,891 / test 377,911 rows, 0s
+    reversal  fold 2022: train 1,792,832 / test 376,310 rows, 0s
+    reversal  fold 2023: train 2,131,750 / test 374,979 rows, 0s
+    reversal  fold 2024: train 2,469,080 / test 377,983 rows, 0s
+    reversal  fold 2025: train 2,809,568 / test 374,998 rows, 0s
+    random    fold 2019: train 775,088 / test 377,906 rows, 0s
+    random    fold 2020: train 1,115,512 / test 375,896 rows, 0s
+    random    fold 2021: train 1,453,891 / test 377,911 rows, 0s
+    random    fold 2022: train 1,792,832 / test 376,310 rows, 0s
+    random    fold 2023: train 2,131,750 / test 374,979 rows, 0s
+    random    fold 2024: train 2,469,080 / test 377,983 rows, 0s
+    random    fold 2025: train 2,809,568 / test 374,998 rows, 0s
+  Results for 1day/small:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5117    0.5116   0.5188     0.5152   0.0290    0.0315    0.7739
+    lgbm   0.5121    0.5116   0.5141     0.5157   0.0229    0.0322    0.7739
+     fnn   0.5136    0.5116   0.5158     0.5158   0.0323    0.0337    0.7525
+     gru   0.5170    0.5116   0.5228     0.5199   0.0380    0.0392    0.7685
+momentum      NaN       NaN   0.4978     0.4971      NaN   -0.0069       NaN
+reversal      NaN       NaN   0.5105     0.5110      NaN    0.0224       NaN
+  random      NaN       NaN   0.4998     0.5000      NaN   -0.0005       NaN
+ensemble   0.5143    0.5116   0.5207     0.5196   0.0396    0.0415    0.7874
+Evaluation finished in 42.4 minutes.
+Done in 42.4 minutes.
+exit 0
+=== evaluate 1week small 04:58
+[1week/small] 797,758 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2019: train 156,667 / test 77,970 rows, 1s, AUC(up) 0.532
+    logistic  fold 2020: train 227,132 / test 78,723 rows, 1s, AUC(up) 0.469
+    logistic  fold 2021: train 298,354 / test 77,975 rows, 3s, AUC(up) 0.510
+    logistic  fold 2022: train 368,833 / test 77,960 rows, 3s, AUC(up) 0.545
+    logistic  fold 2023: train 439,313 / test 77,995 rows, 4s, AUC(up) 0.519
+    logistic  fold 2024: train 508,277 / test 77,996 rows, 5s, AUC(up) 0.511
+    logistic  fold 2025: train 578,775 / test 78,000 rows, 6s, AUC(up) 0.518
+    lgbm      fold 2019: train 156,667 / test 77,970 rows, 6s, AUC(up) 0.468
+    lgbm      fold 2020: train 227,132 / test 78,723 rows, 11s, AUC(up) 0.534
+    lgbm      fold 2021: train 298,354 / test 77,975 rows, 9s, AUC(up) 0.465
+    lgbm      fold 2022: train 368,833 / test 77,960 rows, 11s, AUC(up) 0.556
+    lgbm      fold 2023: train 439,313 / test 77,995 rows, 13s, AUC(up) 0.519
+    lgbm      fold 2024: train 508,277 / test 77,996 rows, 14s, AUC(up) 0.560
+    lgbm      fold 2025: train 578,775 / test 78,000 rows, 18s, AUC(up) 0.507
+    fnn       fold 2019: train 156,667 / test 77,970 rows, 13s, AUC(up) 0.514
+    fnn       fold 2020: train 227,132 / test 78,723 rows, 15s, AUC(up) 0.483
+    fnn       fold 2021: train 298,354 / test 77,975 rows, 20s, AUC(up) 0.484
+    fnn       fold 2022: train 368,833 / test 77,960 rows, 25s, AUC(up) 0.534
+    fnn       fold 2023: train 439,313 / test 77,995 rows, 30s, AUC(up) 0.507
+    fnn       fold 2024: train 508,277 / test 77,996 rows, 34s, AUC(up) 0.542
+    fnn       fold 2025: train 578,775 / test 78,000 rows, 45s, AUC(up) 0.547
+    gru       fold 2019: train 156,667 / test 77,970 rows, 26s, AUC(up) 0.516
+    gru       fold 2020: train 227,132 / test 78,723 rows, 36s, AUC(up) 0.505
+    gru       fold 2021: train 298,354 / test 77,975 rows, 47s, AUC(up) 0.487
+    gru       fold 2022: train 368,833 / test 77,960 rows, 58s, AUC(up) 0.527
+    gru       fold 2023: train 439,313 / test 77,995 rows, 68s, AUC(up) 0.497
+    gru       fold 2024: train 508,277 / test 77,996 rows, 79s, AUC(up) 0.540
+    gru       fold 2025: train 578,775 / test 78,000 rows, 89s, AUC(up) 0.553
+    momentum  fold 2019: train 156,667 / test 77,970 rows, 0s
+    momentum  fold 2020: train 227,132 / test 78,723 rows, 0s
+    momentum  fold 2021: train 298,354 / test 77,975 rows, 0s
+    momentum  fold 2022: train 368,833 / test 77,960 rows, 0s
+    momentum  fold 2023: train 439,313 / test 77,995 rows, 0s
+    momentum  fold 2024: train 508,277 / test 77,996 rows, 0s
+    momentum  fold 2025: train 578,775 / test 78,000 rows, 0s
+    reversal  fold 2019: train 156,667 / test 77,970 rows, 0s
+    reversal  fold 2020: train 227,132 / test 78,723 rows, 0s
+    reversal  fold 2021: train 298,354 / test 77,975 rows, 0s
+    reversal  fold 2022: train 368,833 / test 77,960 rows, 0s
+    reversal  fold 2023: train 439,313 / test 77,995 rows, 0s
+    reversal  fold 2024: train 508,277 / test 77,996 rows, 0s
+    reversal  fold 2025: train 578,775 / test 78,000 rows, 0s
+    random    fold 2019: train 156,667 / test 77,970 rows, 0s
+    random    fold 2020: train 227,132 / test 78,723 rows, 0s
+    random    fold 2021: train 298,354 / test 77,975 rows, 0s
+    random    fold 2022: train 368,833 / test 77,960 rows, 0s
+    random    fold 2023: train 439,313 / test 77,995 rows, 0s
+    random    fold 2024: train 508,277 / test 77,996 rows, 0s
+    random    fold 2025: train 578,775 / test 78,000 rows, 0s
+  Results for 1week/small:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5071    0.5015   0.5074     0.5073   0.0291    0.0371    0.7479
+    lgbm   0.5183    0.5015   0.5168     0.5014   0.0439    0.0400    0.7632
+     fnn   0.5151    0.5015   0.5147     0.5089   0.0450    0.0396    0.7596
+     gru   0.5175    0.5015   0.5184     0.5177   0.0455    0.0406    0.7653
+momentum      NaN       NaN   0.5009     0.4984      NaN   -0.0028       NaN
+reversal      NaN       NaN   0.5062     0.5093      NaN    0.0198       NaN
+  random      NaN       NaN   0.5003     0.5010      NaN    0.0009       NaN
+ensemble   0.5166    0.5015   0.5160     0.5113   0.0529    0.0500    0.7822
+Evaluation finished in 12.2 minutes.
+Done in 12.3 minutes.
+exit 0
+=== evaluate 1month large 05:11
+  skipping fold 2019: not enough training history
+[1month/large] 56,492 rows, 6 folds: 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2020: train 10,998 / test 5,999 rows, 0s, AUC(up) 0.475
+    logistic  fold 2021: train 16,995 / test 5,998 rows, 0s, AUC(up) 0.520
+    logistic  fold 2022: train 22,994 / test 6,000 rows, 0s, AUC(up) 0.659
+    logistic  fold 2023: train 28,492 / test 6,000 rows, 0s, AUC(up) 0.620
+    logistic  fold 2024: train 33,992 / test 6,000 rows, 0s, AUC(up) 0.569
+    logistic  fold 2025: train 39,492 / test 6,000 rows, 0s, AUC(up) 0.495
+    lgbm      fold 2020: train 10,998 / test 5,999 rows, 1s, AUC(up) 0.492
+    lgbm      fold 2021: train 16,995 / test 5,998 rows, 2s, AUC(up) 0.605
+    lgbm      fold 2022: train 22,994 / test 6,000 rows, 2s, AUC(up) 0.581
+    lgbm      fold 2023: train 28,492 / test 6,000 rows, 2s, AUC(up) 0.521
+    lgbm      fold 2024: train 33,992 / test 6,000 rows, 2s, AUC(up) 0.471
+    lgbm      fold 2025: train 39,492 / test 6,000 rows, 2s, AUC(up) 0.502
+    fnn       fold 2020: train 10,998 / test 5,999 rows, 3s, AUC(up) 0.569
+    fnn       fold 2021: train 16,995 / test 5,998 rows, 1s, AUC(up) 0.564
+    fnn       fold 2022: train 22,994 / test 6,000 rows, 4s, AUC(up) 0.611
+    fnn       fold 2023: train 28,492 / test 6,000 rows, 2s, AUC(up) 0.582
+    fnn       fold 2024: train 33,992 / test 6,000 rows, 3s, AUC(up) 0.512
+    fnn       fold 2025: train 39,492 / test 6,000 rows, 3s, AUC(up) 0.505
+    gru       fold 2020: train 10,998 / test 5,999 rows, 3s, AUC(up) 0.554
+    gru       fold 2021: train 16,995 / test 5,998 rows, 4s, AUC(up) 0.520
+    gru       fold 2022: train 22,994 / test 6,000 rows, 9s, AUC(up) 0.633
+    gru       fold 2023: train 28,492 / test 6,000 rows, 5s, AUC(up) 0.591
+    gru       fold 2024: train 33,992 / test 6,000 rows, 7s, AUC(up) 0.518
+    gru       fold 2025: train 39,492 / test 6,000 rows, 7s, AUC(up) 0.499
+    momentum  fold 2020: train 10,998 / test 5,999 rows, 0s
+    momentum  fold 2021: train 16,995 / test 5,998 rows, 0s
+    momentum  fold 2022: train 22,994 / test 6,000 rows, 0s
+    momentum  fold 2023: train 28,492 / test 6,000 rows, 0s
+    momentum  fold 2024: train 33,992 / test 6,000 rows, 0s
+    momentum  fold 2025: train 39,492 / test 6,000 rows, 0s
+    reversal  fold 2020: train 10,998 / test 5,999 rows, 0s
+    reversal  fold 2021: train 16,995 / test 5,998 rows, 0s
+    reversal  fold 2022: train 22,994 / test 6,000 rows, 0s
+    reversal  fold 2023: train 28,492 / test 6,000 rows, 0s
+    reversal  fold 2024: train 33,992 / test 6,000 rows, 0s
+    reversal  fold 2025: train 39,492 / test 6,000 rows, 0s
+    random    fold 2020: train 10,998 / test 5,999 rows, 0s
+    random    fold 2021: train 16,995 / test 5,998 rows, 0s
+    random    fold 2022: train 22,994 / test 6,000 rows, 0s
+    random    fold 2023: train 28,492 / test 6,000 rows, 0s
+    random    fold 2024: train 33,992 / test 6,000 rows, 0s
+    random    fold 2025: train 39,492 / test 6,000 rows, 0s
+  Results for 1month/large:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5024    0.5331   0.5045     0.4905   0.0096    0.0179    0.7064
+    lgbm   0.4967    0.5331   0.5021     0.5147   0.0303    0.0414    0.7176
+     fnn   0.5273    0.5331   0.5368     0.5067  -0.0151    0.0051    0.7757
+     gru   0.5193    0.5331   0.5313     0.5005   0.0228   -0.0008    0.7541
+momentum      NaN       NaN   0.5092     0.5118      NaN    0.0233       NaN
+reversal      NaN       NaN   0.4844     0.4836      NaN   -0.0309       NaN
+  random      NaN       NaN   0.4992     0.5008      NaN    0.0013       NaN
+ensemble   0.5095    0.5331   0.5164     0.4976   0.0186    0.0174    0.7680
+Evaluation finished in 1.2 minutes.
+Done in 1.2 minutes.
+exit 0
+=== evaluate 1month mid 05:12
+  skipping fold 2019: not enough training history
+[1month/mid] 112,966 rows, 6 folds: 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2020: train 21,992 / test 11,993 rows, 0s, AUC(up) 0.503
+    logistic  fold 2021: train 33,988 / test 11,993 rows, 0s, AUC(up) 0.519
+    logistic  fold 2022: train 45,980 / test 11,993 rows, 0s, AUC(up) 0.663
+    logistic  fold 2023: train 56,973 / test 12,000 rows, 1s, AUC(up) 0.493
+    logistic  fold 2024: train 67,968 / test 12,000 rows, 1s, AUC(up) 0.599
+    logistic  fold 2025: train 78,968 / test 11,999 rows, 1s, AUC(up) 0.487
+    lgbm      fold 2020: train 21,992 / test 11,993 rows, 2s, AUC(up) 0.602
+    lgbm      fold 2021: train 33,988 / test 11,993 rows, 2s, AUC(up) 0.525
+    lgbm      fold 2022: train 45,980 / test 11,993 rows, 4s, AUC(up) 0.640
+    lgbm      fold 2023: train 56,973 / test 12,000 rows, 3s, AUC(up) 0.433
+    lgbm      fold 2024: train 67,968 / test 12,000 rows, 3s, AUC(up) 0.464
+    lgbm      fold 2025: train 78,968 / test 11,999 rows, 5s, AUC(up) 0.480
+    fnn       fold 2020: train 21,992 / test 11,993 rows, 3s, AUC(up) 0.502
+    fnn       fold 2021: train 33,988 / test 11,993 rows, 2s, AUC(up) 0.506
+    fnn       fold 2022: train 45,980 / test 11,993 rows, 5s, AUC(up) 0.639
+    fnn       fold 2023: train 56,973 / test 12,000 rows, 4s, AUC(up) 0.525
+    fnn       fold 2024: train 67,968 / test 12,000 rows, 5s, AUC(up) 0.490
+    fnn       fold 2025: train 78,968 / test 11,999 rows, 5s, AUC(up) 0.519
+    gru       fold 2020: train 21,992 / test 11,993 rows, 4s, AUC(up) 0.485
+    gru       fold 2021: train 33,988 / test 11,993 rows, 6s, AUC(up) 0.469
+    gru       fold 2022: train 45,980 / test 11,993 rows, 8s, AUC(up) 0.650
+    gru       fold 2023: train 56,973 / test 12,000 rows, 10s, AUC(up) 0.503
+    gru       fold 2024: train 67,968 / test 12,000 rows, 11s, AUC(up) 0.501
+    gru       fold 2025: train 78,968 / test 11,999 rows, 14s, AUC(up) 0.513
+    momentum  fold 2020: train 21,992 / test 11,993 rows, 0s
+    momentum  fold 2021: train 33,988 / test 11,993 rows, 0s
+    momentum  fold 2022: train 45,980 / test 11,993 rows, 0s
+    momentum  fold 2023: train 56,973 / test 12,000 rows, 0s
+    momentum  fold 2024: train 67,968 / test 12,000 rows, 0s
+    momentum  fold 2025: train 78,968 / test 11,999 rows, 0s
+    reversal  fold 2020: train 21,992 / test 11,993 rows, 0s
+    reversal  fold 2021: train 33,988 / test 11,993 rows, 0s
+    reversal  fold 2022: train 45,980 / test 11,993 rows, 0s
+    reversal  fold 2023: train 56,973 / test 12,000 rows, 0s
+    reversal  fold 2024: train 67,968 / test 12,000 rows, 0s
+    reversal  fold 2025: train 78,968 / test 11,999 rows, 0s
+    random    fold 2020: train 21,992 / test 11,993 rows, 0s
+    random    fold 2021: train 33,988 / test 11,993 rows, 0s
+    random    fold 2022: train 45,980 / test 11,993 rows, 0s
+    random    fold 2023: train 56,973 / test 12,000 rows, 0s
+    random    fold 2024: train 67,968 / test 12,000 rows, 0s
+    random    fold 2025: train 78,968 / test 11,999 rows, 0s
+  Results for 1month/mid:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.4942    0.5148   0.5001     0.4871   0.0183    0.0229    0.6998
+    lgbm   0.5010    0.5148   0.5081     0.5162   0.0294    0.0200    0.7272
+     fnn   0.5158    0.5148   0.5266     0.4961   0.0178    0.0105    0.7767
+     gru   0.4922    0.5148   0.4961     0.5002   0.0146   -0.0128    0.7705
+momentum      NaN       NaN   0.5070     0.5068      NaN    0.0125       NaN
+reversal      NaN       NaN   0.4889     0.4881      NaN   -0.0229       NaN
+  random      NaN       NaN   0.4983     0.4964      NaN   -0.0056       NaN
+ensemble   0.4890    0.5148   0.5023     0.4947   0.0338    0.0085    0.7672
+Evaluation finished in 1.8 minutes.
+Done in 1.8 minutes.
+exit 0
+=== evaluate 1month small 05:14
+  skipping fold 2019: not enough training history
+[1month/small] 169,323 rows, 6 folds: 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2020: train 32,985 / test 17,881 rows, 0s, AUC(up) 0.456
+    logistic  fold 2021: train 50,862 / test 17,989 rows, 0s, AUC(up) 0.546
+    logistic  fold 2022: train 68,852 / test 17,984 rows, 1s, AUC(up) 0.665
+    logistic  fold 2023: train 85,339 / test 18,000 rows, 1s, AUC(up) 0.475
+    logistic  fold 2024: train 101,827 / test 17,999 rows, 1s, AUC(up) 0.567
+    logistic  fold 2025: train 118,327 / test 18,000 rows, 1s, AUC(up) 0.502
+    lgbm      fold 2020: train 32,985 / test 17,881 rows, 3s, AUC(up) 0.444
+    lgbm      fold 2021: train 50,862 / test 17,989 rows, 3s, AUC(up) 0.566
+    lgbm      fold 2022: train 68,852 / test 17,984 rows, 5s, AUC(up) 0.579
+    lgbm      fold 2023: train 85,339 / test 18,000 rows, 4s, AUC(up) 0.429
+    lgbm      fold 2024: train 101,827 / test 17,999 rows, 4s, AUC(up) 0.456
+    lgbm      fold 2025: train 118,327 / test 18,000 rows, 6s, AUC(up) 0.577
+    fnn       fold 2020: train 32,985 / test 17,881 rows, 4s, AUC(up) 0.445
+    fnn       fold 2021: train 50,862 / test 17,989 rows, 3s, AUC(up) 0.536
+    fnn       fold 2022: train 68,852 / test 17,984 rows, 11s, AUC(up) 0.620
+    fnn       fold 2023: train 85,339 / test 18,000 rows, 6s, AUC(up) 0.483
+    fnn       fold 2024: train 101,827 / test 17,999 rows, 7s, AUC(up) 0.497
+    fnn       fold 2025: train 118,327 / test 18,000 rows, 8s, AUC(up) 0.515
+    gru       fold 2020: train 32,985 / test 17,881 rows, 6s, AUC(up) 0.459
+    gru       fold 2021: train 50,862 / test 17,989 rows, 9s, AUC(up) 0.479
+    gru       fold 2022: train 68,852 / test 17,984 rows, 23s, AUC(up) 0.633
+    gru       fold 2023: train 85,339 / test 18,000 rows, 14s, AUC(up) 0.481
+    gru       fold 2024: train 101,827 / test 17,999 rows, 17s, AUC(up) 0.517
+    gru       fold 2025: train 118,327 / test 18,000 rows, 19s, AUC(up) 0.486
+    momentum  fold 2020: train 32,985 / test 17,881 rows, 0s
+    momentum  fold 2021: train 50,862 / test 17,989 rows, 0s
+    momentum  fold 2022: train 68,852 / test 17,984 rows, 0s
+    momentum  fold 2023: train 85,339 / test 18,000 rows, 0s
+    momentum  fold 2024: train 101,827 / test 17,999 rows, 0s
+    momentum  fold 2025: train 118,327 / test 18,000 rows, 0s
+    reversal  fold 2020: train 32,985 / test 17,881 rows, 0s
+    reversal  fold 2021: train 50,862 / test 17,989 rows, 0s
+    reversal  fold 2022: train 68,852 / test 17,984 rows, 0s
+    reversal  fold 2023: train 85,339 / test 18,000 rows, 0s
+    reversal  fold 2024: train 101,827 / test 17,999 rows, 0s
+    reversal  fold 2025: train 118,327 / test 18,000 rows, 0s
+    random    fold 2020: train 32,985 / test 17,881 rows, 0s
+    random    fold 2021: train 50,862 / test 17,989 rows, 0s
+    random    fold 2022: train 68,852 / test 17,984 rows, 0s
+    random    fold 2023: train 85,339 / test 18,000 rows, 0s
+    random    fold 2024: train 101,827 / test 17,999 rows, 0s
+    random    fold 2025: train 118,327 / test 18,000 rows, 0s
+  Results for 1month/small:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.4954    0.5011   0.5018     0.4670   0.0327    0.0362    0.7400
+    lgbm   0.4832    0.5011   0.4933     0.5121   0.0426    0.0382    0.7381
+     fnn   0.5109    0.5011   0.5238     0.4874   0.0439    0.0282    0.7759
+     gru   0.5203    0.5011   0.5222     0.4920   0.0439    0.0097    0.7676
+momentum      NaN       NaN   0.5090     0.5085      NaN    0.0206       NaN
+reversal      NaN       NaN   0.4967     0.4956      NaN   -0.0098       NaN
+  random      NaN       NaN   0.5005     0.4995      NaN   -0.0016       NaN
+ensemble   0.5080    0.5011   0.5084     0.4807   0.0545    0.0353    0.7803
+Evaluation finished in 2.8 minutes.
+Done in 2.8 minutes.
+exit 0
+=== evaluate 1month penny 05:17
+  skipping fold 2019: not enough training history
+[1month/penny] 31,823 rows, 6 folds: 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  fold 2020: train 4,942 / test 3,597 rows, 0s, AUC(up) 0.502
+    logistic  fold 2021: train 8,144 / test 3,598 rows, 0s, AUC(up) 0.420
+    logistic  fold 2022: train 11,742 / test 3,598 rows, 0s, AUC(up) 0.601
+    logistic  fold 2023: train 15,040 / test 3,594 rows, 0s, AUC(up) 0.458
+    logistic  fold 2024: train 18,338 / test 3,595 rows, 0s, AUC(up) 0.570
+    logistic  fold 2025: train 21,632 / test 3,600 rows, 0s, AUC(up) 0.565
+    lgbm      fold 2020: train 4,942 / test 3,597 rows, 1s, AUC(up) 0.556
+    lgbm      fold 2021: train 8,144 / test 3,598 rows, 1s, AUC(up) 0.567
+    lgbm      fold 2022: train 11,742 / test 3,598 rows, 3s, AUC(up) 0.542
+    lgbm      fold 2023: train 15,040 / test 3,594 rows, 1s, AUC(up) 0.544
+    lgbm      fold 2024: train 18,338 / test 3,595 rows, 2s, AUC(up) 0.599
+    lgbm      fold 2025: train 21,632 / test 3,600 rows, 3s, AUC(up) 0.634
+    fnn       fold 2020: train 4,942 / test 3,597 rows, 3s, AUC(up) 0.560
+    fnn       fold 2021: train 8,144 / test 3,598 rows, 1s, AUC(up) 0.471
+    fnn       fold 2022: train 11,742 / test 3,598 rows, 1s, AUC(up) 0.601
+    fnn       fold 2023: train 15,040 / test 3,594 rows, 1s, AUC(up) 0.513
+    fnn       fold 2024: train 18,338 / test 3,595 rows, 2s, AUC(up) 0.511
+    fnn       fold 2025: train 21,632 / test 3,600 rows, 2s, AUC(up) 0.637
+    gru       fold 2020: train 4,942 / test 3,597 rows, 2s, AUC(up) 0.537
+    gru       fold 2021: train 8,144 / test 3,598 rows, 2s, AUC(up) 0.462
+    gru       fold 2022: train 11,742 / test 3,598 rows, 3s, AUC(up) 0.624
+    gru       fold 2023: train 15,040 / test 3,594 rows, 3s, AUC(up) 0.510
+    gru       fold 2024: train 18,338 / test 3,595 rows, 3s, AUC(up) 0.554
+    gru       fold 2025: train 21,632 / test 3,600 rows, 4s, AUC(up) 0.619
+    momentum  fold 2020: train 4,942 / test 3,597 rows, 0s
+    momentum  fold 2021: train 8,144 / test 3,598 rows, 0s
+    momentum  fold 2022: train 11,742 / test 3,598 rows, 0s
+    momentum  fold 2023: train 15,040 / test 3,594 rows, 0s
+    momentum  fold 2024: train 18,338 / test 3,595 rows, 0s
+    momentum  fold 2025: train 21,632 / test 3,600 rows, 0s
+    reversal  fold 2020: train 4,942 / test 3,597 rows, 0s
+    reversal  fold 2021: train 8,144 / test 3,598 rows, 0s
+    reversal  fold 2022: train 11,742 / test 3,598 rows, 0s
+    reversal  fold 2023: train 15,040 / test 3,594 rows, 0s
+    reversal  fold 2024: train 18,338 / test 3,595 rows, 0s
+    reversal  fold 2025: train 21,632 / test 3,600 rows, 0s
+    random    fold 2020: train 4,942 / test 3,597 rows, 0s
+    random    fold 2021: train 8,144 / test 3,598 rows, 0s
+    random    fold 2022: train 11,742 / test 3,598 rows, 0s
+    random    fold 2023: train 15,040 / test 3,594 rows, 0s
+    random    fold 2024: train 18,338 / test 3,595 rows, 0s
+    random    fold 2025: train 21,632 / test 3,600 rows, 0s
+  Results for 1month/penny:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5488    0.5884   0.4980     0.4816   0.1470    0.1466    0.6983
+    lgbm   0.5838    0.5884   0.5635     0.5351   0.1791    0.1570    0.7434
+     fnn   0.5715    0.5884   0.5404     0.5210   0.1417    0.1165    0.7881
+     gru   0.5755    0.5884   0.5566     0.5358   0.0869    0.1151    0.8119
+momentum      NaN       NaN   0.5322     0.5286      NaN    0.0765       NaN
+reversal      NaN       NaN   0.4894     0.4908      NaN   -0.0183       NaN
+  random      NaN       NaN   0.4993     0.4986      NaN   -0.0023       NaN
+ensemble   0.5745    0.5884   0.5330     0.5089   0.1794    0.1562    0.7798
+Evaluation finished in 0.7 minutes.
+Done in 0.7 minutes.
+exit 0
+=== evaluate (re-score everything) 05:17
+[1day/large] 1,285,208 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/large:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5083    0.5173   0.5096     0.5119   0.0046    0.0164    0.7671
+    lgbm   0.5045    0.5173   0.5030     0.5122   0.0078    0.0043    0.7564
+     fnn   0.5029    0.5173   0.5015     0.5146   0.0211    0.0190    0.7634
+     gru   0.5073    0.5173   0.5074     0.5144   0.0167    0.0195    0.7558
+momentum      NaN       NaN   0.5002     0.4987      NaN   -0.0038       NaN
+reversal      NaN       NaN   0.5061     0.5068      NaN    0.0124       NaN
+  random      NaN       NaN   0.4997     0.5000      NaN    0.0002       NaN
+ensemble   0.5066    0.5173   0.5058     0.5166   0.0184    0.0222    0.7776
+[1day/penny] 705,026 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/penny:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5498    0.5554   0.5314     0.5323   0.0854    0.0902    0.7680
+    lgbm   0.5516    0.5554   0.5247     0.5341   0.0998    0.0797    0.7596
+     fnn   0.5503    0.5554   0.5349     0.5347   0.1019    0.0924    0.7727
+     gru   0.5521    0.5554   0.5341     0.5336   0.1009    0.0900    0.7735
+momentum      NaN       NaN   0.5008     0.5003      NaN   -0.0067       NaN
+reversal      NaN       NaN   0.5123     0.5132      NaN    0.0240       NaN
+  random      NaN       NaN   0.4999     0.4996      NaN   -0.0021       NaN
+ensemble   0.5529    0.5554   0.5352     0.5368   0.1049    0.0964    0.7801
+[1day/legacy100] 250,557 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/legacy100:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5112    0.5263   0.5079     0.5127   0.0048    0.0110    0.7682
+    lgbm   0.5154    0.5263   0.5103     0.5143   0.0131    0.0145    0.7548
+     fnn   0.5208    0.5263   0.5084     0.5121   0.0144    0.0153    0.7605
+     gru   0.5192    0.5263   0.5079     0.5129   0.0116    0.0122    0.7744
+momentum      NaN       NaN   0.5007     0.4984      NaN   -0.0040       NaN
+reversal      NaN       NaN   0.5047     0.5063      NaN    0.0123       NaN
+  random      NaN       NaN   0.4986     0.4996      NaN   -0.0010       NaN
+ensemble   0.5203    0.5263   0.5112     0.5159   0.0174    0.0182    0.7805
+[1day/mid] 2,574,771 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/mid:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5061    0.5070   0.5090     0.5098   0.0039    0.0169    0.7728
+    lgbm   0.4977    0.5070   0.4995     0.5057   0.0009    0.0093    0.7677
+     fnn   0.5057    0.5070   0.5068     0.5108   0.0129    0.0137    0.7335
+     gru   0.5057    0.5070   0.5074     0.5098   0.0136    0.0146    0.7353
+momentum      NaN       NaN   0.5001     0.4987      NaN   -0.0042       NaN
+reversal      NaN       NaN   0.5054     0.5050      NaN    0.0107       NaN
+  random      NaN       NaN   0.4999     0.4999      NaN   -0.0003       NaN
+ensemble   0.5063    0.5070   0.5075     0.5110   0.0137    0.0171    0.7734
+[1day/small] 3,847,488 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/small:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5117    0.5116   0.5188     0.5152   0.0290    0.0315    0.7739
+    lgbm   0.5121    0.5116   0.5141     0.5157   0.0229    0.0322    0.7739
+     fnn   0.5136    0.5116   0.5158     0.5158   0.0323    0.0337    0.7525
+     gru   0.5170    0.5116   0.5228     0.5199   0.0380    0.0392    0.7685
+momentum      NaN       NaN   0.4978     0.4971      NaN   -0.0069       NaN
+reversal      NaN       NaN   0.5105     0.5110      NaN    0.0224       NaN
+  random      NaN       NaN   0.4998     0.5000      NaN   -0.0005       NaN
+ensemble   0.5143    0.5116   0.5207     0.5196   0.0396    0.0415    0.7874
+[1day/penny_scan] 822,275 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5580    0.5571   0.5493     0.5559   0.1158    0.1267    0.7747
+    lgbm   0.5602    0.5571   0.5537     0.5585   0.1406    0.1327    0.7609
+     fnn   0.5612    0.5571   0.5580     0.5617   0.1394    0.1344    0.7603
+     gru   0.5619    0.5571   0.5587     0.5623   0.1399    0.1361    0.7780
+momentum      NaN       NaN   0.4928     0.4922      NaN   -0.0255       NaN
+reversal      NaN       NaN   0.5315     0.5321      NaN    0.0682       NaN
+  random      NaN       NaN   0.4995     0.4999      NaN   -0.0003       NaN
+ensemble   0.5636    0.5571   0.5609     0.5643   0.1444    0.1417    0.7763
+[1day/scan_all] 1,359,858 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day/scan_all:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5423    0.5431   0.5399     0.5432   0.0853    0.1002    0.7726
+    lgbm   0.5430    0.5431   0.5411     0.5486   0.1106    0.1032    0.7512
+     fnn   0.5431    0.5431   0.5461     0.5487   0.1098    0.1070    0.7614
+     gru   0.5446    0.5431   0.5466     0.5487   0.1128    0.1109    0.7650
+momentum      NaN       NaN   0.4978     0.4970      NaN   -0.0125       NaN
+reversal      NaN       NaN   0.5218     0.5227      NaN    0.0420       NaN
+  random      NaN       NaN   0.5001     0.5004      NaN   -0.0005       NaN
+ensemble   0.5448    0.5431   0.5481     0.5511   0.1142    0.1132    0.7705
+[1day/large_to_penny] 1,285,208 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+  Results for 1day/large_to_penny:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+    lgbm   0.4696    0.5554   0.4970     0.5117   0.0139    0.0474    0.7106
+     fnn   0.5157    0.5554   0.5078     0.5179   0.0391    0.0363    0.7080
+ensemble   0.4982    0.5554   0.5044     0.5175   0.0390    0.0394    0.7123
+[1day/penny_to_large] 705,026 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+  Results for 1day/penny_to_large:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+    lgbm   0.4857    0.5173   0.5030     0.5082   0.0185    0.0133    0.8137
+     fnn   0.4911    0.5173   0.5110     0.5117   0.0209    0.0181    0.8916
+ensemble   0.4889    0.5173   0.5057     0.5114   0.0215    0.0174    0.8665
+Evaluation finished in 11.2 minutes.
+Done in 11.2 minutes.
+[1day_open/large] 1,285,208 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day_open/large:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5058    0.5053   0.5114     0.5073   0.0068    0.0118    0.7733
+    lgbm   0.5042    0.5053   0.5017     0.5096   0.0024    0.0084    0.7722
+     fnn   0.5030    0.5053   0.5051     0.5096   0.0191    0.0175    0.7772
+     gru   0.5063    0.5053   0.5091     0.5098   0.0181    0.0188    0.7759
+momentum      NaN       NaN   0.5022     0.5019      NaN    0.0024       NaN
+reversal      NaN       NaN   0.5053     0.5048      NaN    0.0104       NaN
+  random      NaN       NaN   0.5003     0.5002      NaN    0.0004       NaN
+ensemble   0.5057    0.5053   0.5082     0.5109   0.0188    0.0202    0.7909
+[1day_open/penny] 705,026 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day_open/penny:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5635    0.5656   0.5240     0.5262   0.0866    0.0743    0.7732
+    lgbm   0.5626    0.5656   0.5197     0.5230   0.0867    0.0683    0.7690
+     fnn   0.5646    0.5656   0.5237     0.5256   0.0913    0.0749    0.7782
+     gru   0.5632    0.5656   0.5245     0.5254   0.0929    0.0795    0.7799
+momentum      NaN       NaN   0.5069     0.5073      NaN    0.0083       NaN
+reversal      NaN       NaN   0.5054     0.5058      NaN    0.0112       NaN
+  random      NaN       NaN   0.4994     0.4995      NaN   -0.0009       NaN
+ensemble   0.5648    0.5656   0.5261     0.5274   0.0952    0.0821    0.7871
+[1day_open/penny_scan] 822,275 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1day_open/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5691    0.5715   0.5291     0.5300   0.0872    0.0812    0.7783
+    lgbm   0.5672    0.5715   0.5241     0.5289   0.0918    0.0800    0.7708
+     fnn   0.5666    0.5715   0.5310     0.5338   0.0928    0.0849    0.7688
+     gru   0.5675    0.5715   0.5370     0.5369   0.1002    0.0937    0.7850
+momentum      NaN       NaN   0.5053     0.5050      NaN    0.0038       NaN
+reversal      NaN       NaN   0.5118     0.5122      NaN    0.0323       NaN
+  random      NaN       NaN   0.4997     0.4995      NaN   -0.0002       NaN
+ensemble   0.5683    0.5715   0.5354     0.5361   0.0992    0.0928    0.7818
+Evaluation finished in 2.6 minutes.
+Done in 2.7 minutes.
+[1week/large] 266,520 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/large:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5057    0.5351   0.5106     0.5046   0.0116    0.0124    0.7310
+    lgbm   0.5355    0.5351   0.5306     0.5132   0.0313    0.0267    0.7415
+     fnn   0.5210    0.5351   0.5207     0.5049   0.0055    0.0151    0.7597
+     gru   0.5166    0.5351   0.5156     0.5023   0.0090    0.0080    0.7604
+momentum      NaN       NaN   0.5009     0.4965      NaN   -0.0140       NaN
+reversal      NaN       NaN   0.5019     0.5082      NaN    0.0206       NaN
+  random      NaN       NaN   0.4981     0.4994      NaN   -0.0033       NaN
+ensemble   0.5148    0.5351   0.5204     0.5087   0.0173    0.0197    0.7667
+[1week/penny] 146,222 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/penny:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5481    0.5612   0.5240     0.5259   0.1093    0.1075    0.7527
+    lgbm   0.5628    0.5612   0.5205     0.5162   0.1215    0.1085    0.7584
+     fnn   0.5579    0.5612   0.5263     0.5194   0.1100    0.1082    0.7668
+     gru   0.5506    0.5612   0.5271     0.5241   0.1169    0.1093    0.7797
+momentum      NaN       NaN   0.5101     0.5105      NaN    0.0193       NaN
+reversal      NaN       NaN   0.5011     0.5032      NaN    0.0122       NaN
+  random      NaN       NaN   0.4986     0.4979      NaN    0.0010       NaN
+ensemble   0.5602    0.5612   0.5269     0.5255   0.1273    0.1199    0.7743
+[1week/mid] 533,947 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/mid:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5062    0.5227   0.5122     0.5164   0.0162    0.0185    0.7348
+    lgbm   0.5124    0.5227   0.5209     0.5159   0.0253    0.0239    0.7523
+     fnn   0.5135    0.5227   0.5138     0.5139   0.0244    0.0240    0.7606
+     gru   0.5112    0.5227   0.5129     0.5125   0.0200    0.0163    0.7580
+momentum      NaN       NaN   0.4999     0.4960      NaN   -0.0104       NaN
+reversal      NaN       NaN   0.5033     0.5072      NaN    0.0179       NaN
+  random      NaN       NaN   0.4991     0.4988      NaN   -0.0016       NaN
+ensemble   0.5128    0.5227   0.5170     0.5175   0.0258    0.0241    0.7741
+[1week/small] 797,758 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/small:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5071    0.5015   0.5074     0.5073   0.0291    0.0371    0.7479
+    lgbm   0.5183    0.5015   0.5168     0.5014   0.0439    0.0400    0.7632
+     fnn   0.5151    0.5015   0.5147     0.5089   0.0450    0.0396    0.7596
+     gru   0.5175    0.5015   0.5184     0.5177   0.0455    0.0406    0.7653
+momentum      NaN       NaN   0.5009     0.4984      NaN   -0.0028       NaN
+reversal      NaN       NaN   0.5062     0.5093      NaN    0.0198       NaN
+  random      NaN       NaN   0.5003     0.5010      NaN    0.0009       NaN
+ensemble   0.5166    0.5015   0.5160     0.5113   0.0529    0.0500    0.7822
+[1week/penny_scan] 165,665 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/penny_scan:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5577    0.5720   0.5189     0.5295   0.1011    0.0978    0.7631
+    lgbm   0.5800    0.5720   0.5356     0.5391   0.1164    0.0977    0.7591
+     fnn   0.5635    0.5720   0.5305     0.5243   0.0844    0.0905    0.7604
+     gru   0.5657    0.5720   0.5366     0.5333   0.0837    0.0941    0.7776
+momentum      NaN       NaN   0.5045     0.5044      NaN    0.0104       NaN
+reversal      NaN       NaN   0.5167     0.5183      NaN    0.0475       NaN
+  random      NaN       NaN   0.5003     0.5002      NaN    0.0019       NaN
+ensemble   0.5692    0.5720   0.5317     0.5367   0.1108    0.1069    0.7726
+[1week/scan_all] 273,988 rows, 7 folds: 2019, 2020, 2021, 2022, 2023, 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 1week/scan_all:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5457    0.5547   0.5206     0.5271   0.0928    0.0946    0.7578
+    lgbm   0.5563    0.5547   0.5315     0.5349   0.1101    0.0969    0.7529
+     fnn   0.5520    0.5547   0.5411     0.5354   0.0922    0.0942    0.7587
+     gru   0.5513    0.5547   0.5383     0.5336   0.0968    0.0937    0.7641
+momentum      NaN       NaN   0.5080     0.5059      NaN    0.0116       NaN
+reversal      NaN       NaN   0.5130     0.5151      NaN    0.0359       NaN
+  random      NaN       NaN   0.5005     0.5005      NaN    0.0014       NaN
+ensemble   0.5525    0.5547   0.5341     0.5361   0.1078    0.1022    0.7683
+Evaluation finished in 2.0 minutes.
+Done in 2.0 minutes.
+[30min/large30] 588,688 rows, 2 folds: 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 30min/large30:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5043    0.5025   0.5047     0.5084   0.0008    0.0057    0.7095
+    lgbm   0.5028    0.5025   0.5028     0.5100   0.0007    0.0055    0.7827
+     fnn   0.5045    0.5025   0.5058     0.5099   0.0127    0.0143    0.7825
+     gru   0.5045    0.5025   0.5044     0.5097   0.0073    0.0126    0.7882
+momentum      NaN       NaN   0.5011     0.5008      NaN    0.0019       NaN
+reversal      NaN       NaN   0.5035     0.5062      NaN    0.0110       NaN
+  random      NaN       NaN   0.4985     0.4993      NaN   -0.0010       NaN
+ensemble   0.5041    0.5025   0.5046     0.5106   0.0072    0.0128    0.7796
+[30min/penny30] 584,727 rows, 2 folds: 2024, 2025
+    logistic  already done (use --force to redo)
+    lgbm      already done (use --force to redo)
+    fnn       already done (use --force to redo)
+    gru       already done (use --force to redo)
+    momentum  already done (use --force to redo)
+    reversal  already done (use --force to redo)
+    random    already done (use --force to redo)
+  Results for 30min/penny30:
+   model  acc(up)  majority  AUC(up)  AUC(beat)  IC(q50)  IC(p_up)  coverage
+logistic   0.5575    0.5585   0.5251     0.5153   0.0282    0.0028    0.7946
+    lgbm   0.5567    0.5585   0.5279     0.5144   0.0368    0.0041    0.7869
+     fnn   0.5573    0.5585   0.5264     0.5146   0.0407    0.0039    0.7814
+     gru   0.5576    0.5585   0.5279     0.5149   0.0423    0.0023    0.7914
+momentum      NaN       NaN   0.5003     0.5002      NaN    0.0011       NaN
+reversal      NaN       NaN   0.5117     0.5123      NaN    0.0257       NaN
+  random      NaN       NaN   0.5010     0.5008      NaN    0.0020       NaN
+ensemble   0.5582    0.5585   0.5293     0.5166   0.0411    0.0027    0.8147
+Evaluation finished in 1.0 minutes.
+Done in 1.0 minutes.
+=== report 05:34
+Figures for 1day / large ...
+Figures for 1day / large_to_penny ...
+Figures for 1day / legacy100 ...
+Figures for 1day / mid ...
+Figures for 1day / penny ...
+Figures for 1day / penny_scan ...
+Figures for 1day / penny_to_large ...
+Figures for 1day / scan_all ...
+Figures for 1day / small ...
+Figures for 1day_open / large ...
+Figures for 1day_open / penny ...
+Figures for 1day_open / penny_scan ...
+Figures for 1month / large ...
+Figures for 1month / mid ...
+Figures for 1month / penny ...
+Figures for 1month / small ...
+Figures for 1week / large ...
+Figures for 1week / mid ...
+Figures for 1week / penny ...
+Figures for 1week / penny_scan ...
+Figures for 1week / scan_all ...
+Figures for 1week / small ...
+Figures for 30min / large30 ...
+Figures for 30min / penny30 ...
+Report written to C:\Users\Creat\GDCreat\_School\2026_08 Fall\COMPSCI 175_Project in AI_Kalev Kask\Project\AI_Claude\outputs\full\report
+Done in 2.3 minutes.
+=== all done 05:37

@@ -1,0 +1,68 @@
+# Quick settings for checking that the whole pipeline works end to end.
+# Only the values below change; everything else comes from default.yaml.
+# Expect roughly 10 minutes for the first download and 10-15 minutes for
+# building, evaluating and predicting.
+
+extends: default.yaml
+run_name: quick
+
+data:
+  daily_start: "2021-06-01"
+  intraday_start: "2024-09-01"
+  news_start: "2026-10-15"
+
+universes:
+  large:
+    top_n: 60
+  penny:
+    top_n: 40
+  large30:
+    top_n: 15
+  penny30:
+    top_n: 15
+  # Small versions of the extra universes (they are not evaluated in the quick
+  # run, but membership and downloads still include them).
+  mid:
+    top_n: 540
+  small:
+    top_n: 1540
+  penny_scan:
+    top_n: 40
+  scan_all:
+    top_n: 40
+
+timeframes:
+  1day:
+    start: "2022-01-01"
+    universes: [large, penny]
+    test_years: [2024, 2025]
+  1day_open:
+    start: "2022-01-01"
+    universes: [large]
+    test_years: [2025]
+  1week:
+    start: "2022-01-01"
+    universes: [large]
+    test_years: [2025]
+  1month:
+    start: "2022-08-01"
+    universes: [large]
+    test_years: [2025]
+  30min:
+    start: "2024-10-01"
+    universes: [large30]
+    test_years: [2025]
+
+evaluation:
+  bootstrap_samples: 300
+  transfer:
+    - {timeframe: 1day, train: large, test: penny, models: [lgbm]}
+
+models:
+  lgbm:
+    max_rounds: 300
+  fnn:
+    max_epochs: 8
+  recurrent:
+    max_epochs: 3
+    max_train_rows: 100000

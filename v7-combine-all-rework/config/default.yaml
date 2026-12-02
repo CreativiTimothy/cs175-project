@@ -1,0 +1,283 @@
+# Main settings file for the full experiment.
+#
+# Every command takes --config. config/quick.yaml "extends" this file and only
+# overrides a few values, so read this file first.
+#
+# Times are US Eastern (the exchange clock). Dates are YYYY-MM-DD.
+
+# Each run keeps its own data/ and outputs/ sub-folder, so the quick test run
+# never overwrites the full run.
+run_name: full
+
+paths:
+  data: data            # becomes data/<run_name>/raw, data/<run_name>/interim, ...
+  outputs: outputs      # becomes outputs/<run_name>/...
+  models: models        # becomes models/<run_name>/...
+
+alpaca:
+  # 'sip' is the consolidated feed with every US exchange. The free Basic plan
+  # allows SIP history as long as it is at least 15 minutes old. 'iex' only
+  # sees trades on the IEX exchange (a small slice of real volume).
+  feed: sip
+  requests_per_minute: 190      # free plan limit is 200; stay a little under
+  parallel_requests: 4          # requests in flight at once (each takes about 1 s to answer)
+  bar_batch_symbols: 200        # symbols per bars request
+
+data:
+  daily_start: "2016-01-01"     # earliest SIP history Alpaca offers
+  intraday_start: "2022-12-01"  # 30-minute bars (30min model and optional preclose mode)
+  end: null                     # null means "up to 16 minutes ago"
+  exchanges: [NASDAQ, NYSE, AMEX]
+  include_delisted: true        # reduces survivorship bias (important for penny stocks)
+  market_symbols: [SPY, QQQ, IWM]
+  benchmark_symbol: SPY
+  legacy_symbols_file: config/symbols_legacy100.txt
+  news_start: "2026-04-29"      # earliest news Alpaca returns on the free plan
+
+# Universes decide which stocks are candidates on each day. Membership on a
+# date only uses information known before that date (yesterday's price and
+# dollar volume), so the universe itself never peeks at the future.
+universes:
+  large:
+    type: dollar_volume
+    min_price: 5.0
+    dollar_volume_window: 60
+    top_n: 500                  # the 500 most traded stocks above $5 (an S&P 500 stand-in)
+    min_history_days: 60
+  # Mid and small caps. Alpaca has no market caps, so size is the rank of
+  # 60-day average dollar volume among stocks above $5 (large = ranks 1-500).
+  mid:
+    type: dollar_volume
+    min_price: 5.0
+    dollar_volume_window: 60
+    rank_min: 501
+    top_n: 1500                 # ranks 501-1500
+    min_history_days: 60
+  small:
+    type: dollar_volume
+    min_price: 5.0
+    dollar_volume_window: 60
+    rank_min: 1501
+    top_n: 3000                 # ranks 1501-3000
+    min_history_days: 60
+  penny:
+    type: dollar_volume
+    min_price: 0.05
+    max_price: 5.0
+    min_dollar_volume: 500000   # at least $500k traded per day on average
+    dollar_volume_window: 20
+    top_n: 300
+    min_history_days: 20
+  # Scanner universes: stocks that are moving a lot. A stock qualifies on a
+  # day when that day's range, (high - low) / low, is at least min_range and
+  # enough money trades in it to get in and out ($50k a day on average).
+  # range_includes_today uses the decision day's own bar, which is final at
+  # its close (all daily/weekly timeframes decide at or after the close).
+  # Set range_window: 5 to require an 8% average range over the last 5 days.
+  penny_scan:
+    type: dollar_volume
+    min_price: 0.05
+    max_price: 5.0
+    min_dollar_volume: 50000
+    dollar_volume_window: 20
+    min_range: 0.08
+    range_window: 1
+    range_includes_today: true
+    top_n: 1000                 # high cap; most days have fewer qualifying stocks
+    min_history_days: 20
+  scan_all:                     # the same scanner without the $5 price ceiling
+    type: dollar_volume
+    min_price: 0.05
+    min_dollar_volume: 50000
+    dollar_volume_window: 20
+    min_range: 0.08
+    range_window: 1
+    range_includes_today: true
+    top_n: 1000
+    min_history_days: 20
+  legacy100:
+    type: symbols_file          # the 100 symbols from the progress report
+    symbols_file: config/symbols_legacy100.txt
+    min_history_days: 60
+  large30:
+    type: subset                # smaller universes for the 30-minute model
+    parent: large
+    top_n: 50
+  penny30:
+    type: subset
+    parent: penny
+    top_n: 50
+  penny_scan50:                 # the 50 most traded scanner stocks each day (1-minute archive only)
+    type: subset
+    parent: penny_scan
+    top_n: 50
+
+# 1-minute bars, kept as an archive. Any intraday bar size that divides the
+# 390-minute session (5, 15, 30, 65, 78, 130, 195 minutes) is built from them,
+# so a timeframe such as "bars: 5min" works without another download. They
+# are downloaded with "download --minutes" (or automatically when a timeframe
+# needs them). Each stock-day is requested only around the days the stock was
+# a member, like the 30-minute bars.
+minute_archive:
+  universes: [large30, penny30, penny_scan50]
+  start: "2022-12-01"
+
+# A slice is a group we report on separately inside a universe's results.
+slices:
+  ultra:                        # "ultra risky" penny stocks
+    universe: penny
+    max_price: 1.0              # under $1 ...
+    min_abs_return_5d: 0.5      # ... or moved 50%+ in a single day during the last 5 days
+
+# Each timeframe says which bars it is built from ("bars") and, for daily
+# bars, when the trade happens ("decision"):
+#   close      features use today's close; buy at today's close, sell at the
+#              next close. Same label as the progress report (slightly
+#              idealized: in practice you run it a few minutes before 16:00).
+#   next_open  decide in the evening; buy at the next day's open, sell at that
+#              day's close. Fully realistic with daily data, but the overnight
+#              gap is not captured.
+#   preclose   features use the day as of 15:00 (built from 30-minute bars),
+#              buy at 15:30, sell at the next close. Most realistic for penny
+#              stocks, but it needs 30-minute bars for every stock in the
+#              universe, which is slow on the free plan (see docs). Off by default.
+timeframes:
+  1day:
+    bars: 1day
+    decision: close
+    start: "2016-09-01"
+    universes: [large, penny, legacy100, mid, small, penny_scan, scan_all]
+    test_years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    periods_per_year: 252
+  1day_open:
+    bars: 1day
+    decision: next_open
+    start: "2016-09-01"
+    universes: [large, penny, penny_scan]
+    test_years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    periods_per_year: 252
+  1week:
+    # Decide over the weekend, buy Monday's open, sell Friday's close.
+    bars: 1week
+    start: "2016-09-01"
+    universes: [large, penny, mid, small, penny_scan, scan_all]
+    test_years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    periods_per_year: 52
+  1month:
+    # Decide after the last trading day of a month, buy the next month's
+    # first open, sell its last close. Few periods (84 test months), so the
+    # backtest is noisy, but trading costs matter least here.
+    bars: 1month
+    start: "2017-06-01"
+    universes: [large, mid, small, penny]
+    test_years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    periods_per_year: 12
+  30min:
+    # Decide at the end of each regular-hours 30-minute bar, buy the next
+    # bar's open, sell that bar's close. Positions are never held overnight.
+    bars: 30min
+    start: "2023-01-01"
+    universes: [large30, penny30]
+    test_years: [2024, 2025]
+    periods_per_year: 3024      # 252 days x 12 tradable bars
+  # Optional: uncomment to add the 15:30 pre-close experiment for the
+  # progress-report symbols (adds roughly 20-30 minutes of downloading).
+  # 1day_preclose:
+  #   bars: 1day
+  #   decision: preclose
+  #   start: "2022-01-01"
+  #   universes: [legacy100]
+  #   test_years: [2023, 2024, 2025]
+  #   periods_per_year: 252
+
+# Times used by the preclose decision mode.
+preclose:
+  snapshot_cutoff: "15:00"      # free SIP data is 15 minutes delayed, so at 15:15 we can see up to 15:00
+  entry_time: "15:30"
+
+# Everything on or after this date is the final holdout. It is only used by
+# "evaluate --holdout", after all design choices are frozen.
+holdout_start: "2026-01-01"
+
+evaluation:
+  embargo_periods: 2            # gap between training and test so labels cannot overlap
+  validation_fraction: 0.10     # last 10% of each training window, for early stopping
+  top_k: [1, 5, 10, 20]
+  backtest_top_k: 10
+  # Trading cost per side (buy or sell) in basis points (1 bp = 0.01%).
+  # Penny stocks have much wider bid/ask spreads, so they cost far more to trade.
+  cost_bps_per_side:
+    large: 5
+    legacy100: 5
+    large30: 5
+    mid: 10
+    small: 20
+    penny: 50
+    penny30: 50
+    penny_scan: 100             # very wide spreads on volatile, thinly traded stocks
+    scan_all: 100
+  # The report also replays every backtest at these costs per side, and
+  # finds the "breakeven" cost at which the strategy's profit drops to zero.
+  cost_sweep_bps: [0, 50, 100, 200, 400]
+  bootstrap_samples: 2000
+  # Extra experiment: train on one universe, test on another.
+  transfer:
+    - {timeframe: 1day, train: large, test: penny, models: [lgbm, fnn]}
+    - {timeframe: 1day, train: penny, test: large, models: [lgbm, fnn]}
+
+models:
+  # Every model listed here is trained and evaluated. momentum, reversal and
+  # random are simple rules (no learning) used as baselines.
+  enabled: [logistic, lgbm, fnn, gru, momentum, reversal, random]
+  # Averaged together into the "ensemble" model.
+  ensemble: [logistic, lgbm, fnn, gru]
+  # Models trained by "train-final" and used for live predictions.
+  final: [logistic, lgbm, fnn]
+  seed: 42
+
+  logistic:
+    C: 0.05                     # smaller C = stronger L2 regularization
+    ridge_alpha: 100.0
+    max_train_rows: 1500000
+
+  lgbm:
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 300
+    feature_fraction: 0.7
+    bagging_fraction: 0.7
+    lambda_l2: 5.0
+    max_rounds: 1500
+    min_rounds: 50             # never fewer trees than this (see models/lgbm.py)
+    early_stopping_rounds: 75
+    max_train_rows: 3000000
+
+  fnn:
+    hidden_sizes: [256, 128, 64]
+    dropout: 0.25
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    batch_size: 2048
+    max_epochs: 40
+    patience: 5
+    return_loss_weight: 1.0
+
+  # Shared by gru, lstm and rnn (pick which ones to run in models.enabled).
+  recurrent:
+    sequence_length: 20
+    hidden_size: 64
+    dropout: 0.25
+    learning_rate: 0.001
+    weight_decay: 0.0001
+    batch_size: 1024
+    max_epochs: 15
+    patience: 3
+    return_loss_weight: 1.0
+    max_train_rows: 800000      # random subset per fold so CPU training stays reasonable
+
+sentiment:
+  method: vader                 # VADER: rule-based sentiment, no GPU needed
+
+predict:
+  timeframe: 1day
+  default_universe: large

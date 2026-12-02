@@ -1,0 +1,12 @@
+{
+ "timeframe": "1month",
+ "universe": "mid",
+ "as_of": "2026-11-30 00:00:00",
+ "models": [
+  "logistic",
+  "lgbm",
+  "fnn"
+ ],
+ "instructions": "Uses the month ending Mon 2026-11-30. Buy at the next month's first open, sell at that month's last close.",
+ "created": "2026-12-02 09:18:37.813918-05:00"
+}
